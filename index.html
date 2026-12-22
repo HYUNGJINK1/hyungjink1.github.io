@@ -13,4 +13,4 @@ const hello=()=>{w.textContent='';if(!name())return;const b=document.createEleme
 g.oncancel=e=>e.preventDefault();g.onclose=()=>{if(!name())ask()};i.oninput=()=>i.setCustomValidity('');
 g.querySelector('form').onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){i.setCustomValidity('이름을 적어 주세요.');i.reportValidity();return}mem=v;set(L,'reader',v);const k=document.getElementById('gc');if(k&&k.checked){set(L,'unsent',v);send()}h.classList.remove('locked');g.close();i.value='';hello()};
 const F=null,send=()=>{const v=get(L,'unsent');if(F&&v)fetch(F[0],{method:'POST',mode:'no-cors',body:new URLSearchParams({[F[1]]:v})}).then(()=>set(L,'unsent',''),()=>{})};send();
-hello();if(!name())get(S,'previewed')?ask():setTimeout(ask,10000)}</script></body></html>
+hello();if(!name())get(S,'previewed')?ask():setTimeout(ask,5000)}</script></body></html>

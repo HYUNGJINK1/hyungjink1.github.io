@@ -54,7 +54,7 @@ def issue(d,j):
 JS='''<script>{const q=s=>[...document.querySelectorAll(s)];document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;q('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('article').forEach(a=>{const k=a.dataset.c;a.style.display=c=='전체'||c==k||(c=='온라인'&&!['오프라인','스포츠','연예'].includes(k))||(c=='스포츠·연예'&&['스포츠','연예'].includes(k))?'':'none'});q('.sec').forEach(s=>s.style.display=[...s.querySelectorAll('article')].some(a=>!a.style.display)?'':'none')}}</script>'''
 FORM=None  # 이름 목록을 모을 구글 설문지: ('https://docs.google.com/forms/d/e/.../formResponse','entry.숫자'). None 이면 이름을 전송하지 않음
 KEEP='6개월'  # 동의 안내문에 적는 보관 기간
-PREVIEW=10  # 이름을 묻기 전에 미리 보여 주는 시간(초)
+PREVIEW=5  # 이름을 묻기 전에 미리 보여 주는 시간(초)
 JS+='''<dialog id="gate" aria-labelledby="gt"><form><h2 id="gt">이름을 적으면 계속 볼 수 있어요</h2><p>미리보기가 끝났습니다. 한 번만 적으면 이 기기에서는 다시 묻지 않습니다.</p><label for="gn">이름</label><input id="gn" maxlength="20" autocomplete="name" required>CONSENT<button>계속 보기</button><small>NOTE</small></form></dialog>
 <script>{const g=document.getElementById('gate'),i=document.getElementById('gn'),w=document.getElementById('who'),h=document.documentElement;let mem='';
 const get=(s,k)=>{try{return s().getItem(k)||''}catch{return ''}},set=(s,k,v)=>{try{v?s().setItem(k,v):s().removeItem(k)}catch{}},L=()=>localStorage,S=()=>sessionStorage,name=()=>mem||get(L,'reader');
