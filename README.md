@@ -4,4 +4,5 @@
 
 - `days/날짜.json`: 하루치 내용
 - `python3 build.py`: `days/`를 읽어 저장소 최상위에 웹페이지를 만듭니다. HTML 파일은 직접 고치지 않습니다.
+- `google3c033f4f54247dca.html`: 구글 소유권 확인 파일이니 지우지 않습니다
 - GitHub Pages 설정: `main` 브랜치, `/ (root)` 폴더
