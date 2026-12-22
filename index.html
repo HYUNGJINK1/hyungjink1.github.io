@@ -11,5 +11,6 @@ const get=(s,k)=>{try{return s().getItem(k)||''}catch{return ''}},set=(s,k,v)=>{
 const ask=()=>{if(name()||g.open)return;set(S,'previewed','1');h.classList.add('locked');g.showModal()};
 const hello=()=>{w.textContent='';if(!name())return;const b=document.createElement('button');b.type='button';b.textContent='이름 지우기';b.onclick=()=>{mem='';set(L,'reader','');hello();ask()};w.append(name()+'님이 보고 있습니다.',b)};
 g.oncancel=e=>e.preventDefault();g.onclose=()=>{if(!name())ask()};i.oninput=()=>i.setCustomValidity('');
-g.querySelector('form').onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){i.setCustomValidity('이름을 적어 주세요.');i.reportValidity();return}mem=v;set(L,'reader',v);h.classList.remove('locked');g.close();i.value='';hello()};
+g.querySelector('form').onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){i.setCustomValidity('이름을 적어 주세요.');i.reportValidity();return}mem=v;set(L,'reader',v);const k=document.getElementById('gc');if(k&&k.checked){set(L,'unsent',v);send()}h.classList.remove('locked');g.close();i.value='';hello()};
+const F=null,send=()=>{const v=get(L,'unsent');if(F&&v)fetch(F[0],{method:'POST',mode:'no-cors',body:new URLSearchParams({[F[1]]:v})}).then(()=>set(L,'unsent',''),()=>{})};send();
 hello();if(!name())get(S,'previewed')?ask():setTimeout(ask,10000)}</script></body></html>
