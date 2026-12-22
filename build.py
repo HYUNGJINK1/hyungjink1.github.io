@@ -9,11 +9,13 @@ css=(R/'base.css').read_text()+'''
 header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:500}nav a:hover{background:var(--ink);color:var(--bg)}
 .date{margin:0 0 8px;font-weight:700}.lead h1{font:900 clamp(26px,3.8vw,42px)/1.25 "Noto Serif KR",serif;margin:0 0 16px}.brand{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans",sans-serif}
 .list{background:var(--paper);padding:clamp(20px,3.5vw,44px);margin-bottom:32px}.list h1{margin:0 0 20px}.list a{color:inherit;font-weight:700}footer a{color:inherit}
-.today{background:var(--band);color:#fff;font-size:15px;min-height:40px;display:flex;align-items:center}.today .w{width:100%}.today b{color:#ffd53d;font-size:18px;margin:0 2px 0 6px}.today span span{margin-left:18px}.today em{font-style:normal;opacity:.8}'''
-# 조회수: 페이지를 열 때마다 today(한국 날짜별)와 total(누적)을 1씩 더함. 무료 카운터(abacus)가 응답하지 않으면 안내를 보여 줌
-COUNT='''<script>(async()=>{const t=document.getElementById('views');if(location.hostname!='hyungjink1.github.io')return;const d=new Date(Date.now()+324e5).toISOString().slice(0,10);
-const n=async k=>{const r=await fetch('https://abacus.jasoncameron.dev/hit/hyungjink1-scrap/'+k,{signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;return Number((await r.json()).value).toLocaleString('ko-KR')};
-try{const [a,b]=await Promise.all([n('day-'+d),n('total')]);t.innerHTML=`today :<b>${a}</b><span>total :<b>${b}</b></span>`}catch{t.innerHTML='<em>조회수를 불러오지 못했습니다</em>'}})()</script>'''
+.today{background:var(--band);color:#fff;font-size:15px;min-height:40px;display:flex;align-items:center}.today .w{width:100%}.today b{color:#ffd53d;font-size:18px;margin:0 2px 0 6px}#flash{margin-bottom:20px}#flash[hidden],#pop[hidden]{display:none}#flash>div{background:var(--paper);border:3px solid var(--red);padding:16px 20px}#flash h2{font:400 24px/1.2 "Black Han Sans",sans-serif;color:var(--red);margin:0 0 4px}#flash ul{list-style:none;margin:0;padding:0}#flash li{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;justify-content:space-between;padding:9px 0;margin:0;border-bottom:1px solid var(--line)}#flash li a{color:inherit;font-weight:700;flex:1 1 260px}#flash small,#pop small{color:var(--soft)}#flash p{margin:10px 0 0;font-size:13px;color:var(--soft)}
+#pop{position:fixed;z-index:9;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));box-sizing:border-box;background:var(--paper);color:var(--ink);border:3px solid var(--red);padding:14px 18px 18px;box-shadow:0 10px 36px #0006}#pop div{display:flex;justify-content:space-between;align-items:center}#pop b{font:400 22px/1 "Black Han Sans",sans-serif;color:var(--red)}#pop button{font:inherit;font-size:15px;color:inherit;background:none;border:0;min-height:44px;padding:0 4px 0 16px;text-decoration:underline;cursor:pointer}#pop a{display:block;color:inherit;font-weight:700;font-size:18px;line-height:1.45;margin:2px 0 6px}
+.today span span{margin-left:18px}.today em{font-style:normal;opacity:.8}'''
+# 조회수: 같은 기기는 하루 한 번만 today(한국 날짜별)와 total(누적)에 더하고, 그날 다시 열면 숫자만 읽음. 무료 카운터(abacus)가 응답하지 않으면 안내를 보여 줌
+COUNT='''<script>(async()=>{const t=document.getElementById('views');if(location.hostname!='hyungjink1.github.io')return;const d=new Date(Date.now()+324e5).toISOString().slice(0,10);let seen='';try{seen=localStorage.getItem('visited')}catch{}
+const n=async k=>{const r=await fetch('https://abacus.jasoncameron.dev/'+(seen==d?'get':'hit')+'/hyungjink1-scrap/'+k,{signal:AbortSignal.timeout(8000)});if(r.status==404)return 0;if(!r.ok)throw 0;return Number((await r.json()).value).toLocaleString('ko-KR')};
+try{const [a,b]=await Promise.all([n('day-'+d),n('total')]);try{localStorage.setItem('visited',d)}catch{}t.innerHTML=`today :<b>${a}</b><span>total :<b>${b}</b></span>`}catch{t.innerHTML='<em>조회수를 불러오지 못했습니다</em>'}})()</script>'''
 days={p.stem:json.loads(p.read_text()) for p in sorted((R/'days').glob('*.json'),reverse=True)}
 order=list(days)
 def nice(d):
@@ -27,8 +29,8 @@ def page(path,title,desc,body,up,nav,script=''):
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">{VERIFY}{canon}{feed}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd53d'/%3E%3Cpath d='M7 8h18v17H7z' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 17h12M10 21h7' stroke='%23c3180f' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap"><link rel="stylesheet" href="{up}style.css"></head><body><div class="today"><div class="w"><span id="views"><em>today : total :</em></span></div></div>
-<header class="w"><a class="brand" href="{up}index.html">{NAME}</a><nav aria-label="주요 메뉴">{nav}</nav></header><main>{body}</main>
-<footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 AI(Claude)가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.</footer>{script}{COUNT}</body></html>'''
+<header class="w"><a class="brand" href="{up}index.html">{NAME}</a><nav aria-label="주요 메뉴">{nav}</nav></header><section id="flash" class="w" aria-label="긴급 속보" hidden><div><h2>긴급 속보</h2><ul></ul><p>언론사 속보 제목을 자동으로 모은 목록입니다. 속보는 뒤에 내용이 바뀔 수 있으니 원문을 확인하세요.</p></div></section><main>{body}</main>
+<footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 AI(Claude)가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.</footer>{script}{COUNT}{FLASH}</body></html>'''
     f=D/path; f=f/'index.html' if path=='' or path.endswith('/') else f; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(h)
 def card(k):
     num=f'<p class="num"><b>{E(k["num"])}</b>{E(k["numLabel"])}</p>' if k.get('num') else ''
@@ -51,11 +53,22 @@ def issue(d,j):
             return f'<div><h3>{E(g["title"])}</h3>'+''.join(f'<div class="bar"><span>{E(r[0])}</span><i style="width:{max(1,float(r[1])/m*100):.1f}%"></i><b>{E(r[2])}</b><em class="{"up" if r[3].startswith("+") else ""}">{E(r[3])}</em></div>' for r in g['rows'])+f'<small>{E(g["note"])} <a href="{url(g["url"])}" target="_blank" rel="noopener">{E(g["press"])}</a></small></div>'
         users=f'<section class="users"><div class="w"><h2>채널별 이용자 수</h2><p>{E(us["note"])}</p><div class="g">{"".join(map(grp,us["groups"]))}</div></div></section>'
     watch=''.join(f'<div class="row"><b>{E(x["when"])}</b><span>{E(x["what"])} <a href="{url(x["url"])}" target="_blank" rel="noopener">{E(x["press"])}</a></span></div>' for x in j.get('watch') or [])
-    return f'''<div class="w"><section class="lead"><div><p class="date">{nice(d)}</p><h1>{E(j["lead"])}</h1>{ul(j["points"])}</div>{ch}</section></div>
+    ug=j.get('urgent'); urgent='' if ug is None else '<p class="calm">긴급: 오늘 아침 확인한 긴급 소식은 없습니다.</p>' if not ug else '<section class="urgent"><h2>긴급</h2>오늘 바로 확인할 소식'+''.join(f'<div><h3>{E(x["t"])}</h3><p>{E(x["what"])}</p><p><span>지금 할 일</span> {E(x["do"])}</p><a href="{url(x["url"])}" target="_blank" rel="noopener">{E(x["press"])}</a></div>' for x in ug)+'</section>'
+    return f'''<div class="w">{urgent}<section class="lead"><div><p class="date">{nice(d)}</p><h1>{E(j["lead"])}</h1>{ul(j["points"])}</div>{ch}</section></div>
 <section class="figs"><div class="w"><h2>오늘의 판매 신호</h2><p>지금 무엇이 팔리고 어디로 고객이 움직이는지 보여 주는 숫자입니다. 수치는 기사에서 확인했고, 활용 제안은 AI 의견입니다.</p><div class="g">{figs}</div></div></section>{users}<div class="w"><div class="tabs">{"".join(f'<button data-c="{E(x)}" aria-pressed="{str(i==0).lower()}">{E(x)} {n}</button>' for i,(x,n) in enumerate(tabs))}</div></div>
 {sec('','온라인','이커머스 시장, 기업, 물류, 규제, 해외 소식',on)}{sec('off','오프라인','온라인 시장에 영향을 주는 매장 유통 소식',off)}'''+(f'<section class="watch"><div class="w"><h2>지켜볼 일정과 사건</h2>{watch}</div></section>' if watch else '')+sec('fun','스포츠·연예','일하다 쉬어 가는 소식',fun)
 JS='''<script>{const q=s=>[...document.querySelectorAll(s)];document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;q('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('article').forEach(a=>{const k=a.dataset.c;a.style.display=c=='전체'||c==k||(c=='온라인'&&!['오프라인','스포츠','연예'].includes(k))||(c=='스포츠·연예'&&['스포츠','연예'].includes(k))?'':'none'});q('.sec').forEach(s=>s.style.display=[...s.querySelectorAll('article')].some(a=>!a.style.display)?'':'none')}}
 try{localStorage.removeItem('reader');localStorage.removeItem('unsent');sessionStorage.removeItem('previewed')}catch{}</script>'''  # 끝줄: 없앤 이름 팝업이 기기에 남긴 이름을 지움
+# 긴급 속보: breaking.py 가 live 브랜치에 올린 목록을 1분마다 읽음. 팝업은 pop 이 true 이고 2시간 안에 나온 것만, 같은 소식은 한 번만
+LIVE='https://raw.githubusercontent.com/HYUNGJINK1/hyungjink1.github.io/live/breaking.json'
+FLASH='''<aside id="pop" role="alert" hidden><div><b>긴급 속보</b><button type="button" aria-label="속보 닫기">닫기</button></div><a target="_blank" rel="noopener"></a><small></small></aside>
+<script>{const box=document.getElementById('flash'),pop=document.getElementById('pop'),H=36e5;let shown=[];try{shown=JSON.parse(localStorage.getItem('flash')||'[]')}catch{}
+const ago=d=>{const m=Math.max(0,Math.round((Date.now()-new Date(d))/6e4));return m<1?'방금':m<60?m+'분 전':Math.floor(m/60)+'시간 전'};
+const link=(a,x)=>{a.textContent=x.t;a.href=/^https?:/.test(x.u)?x.u:'#';return a};
+const load=async()=>{if(document.hidden)return;let L;try{const r=await fetch('LIVEURL?t='+Math.floor(Date.now()/6e4),{signal:AbortSignal.timeout(8000)});if(!r.ok)return;L=(await r.json()).filter(x=>Date.now()-new Date(x.d)<6*H)}catch{return}
+box.hidden=!L.length;box.querySelector('ul').replaceChildren(...L.slice(0,5).map(x=>{const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('small');a.target='_blank';a.rel='noopener';s.textContent=x.p+' · '+ago(x.d);li.append(link(a,x),s);return li}));
+const n=L.find(x=>x.pop&&Date.now()-new Date(x.d)<2*H&&!shown.includes(x.u));if(n&&pop.hidden){link(pop.querySelector('a'),n);pop.querySelector('small').textContent=n.p+' · '+ago(n.d);pop.hidden=false;shown=[n.u,...shown].slice(0,60);try{localStorage.setItem('flash',JSON.stringify(shown))}catch{}}};
+pop.querySelector('button').onclick=()=>{pop.hidden=true;load()};pop.querySelector('a').onclick=()=>{pop.hidden=true};load();setInterval(load,6e4);document.addEventListener('visibilitychange',load)}</script>'''.replace('LIVEURL',LIVE)
 (D/'.nojekyll').write_text(''); (D/'style.css').write_text(css)
 def nav(i,up):
     n=f'<a href="{up}{order[i+1]}/index.html">이전 호</a>' if i+1<len(order) else ''

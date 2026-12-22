@@ -1,0 +1,22 @@
+name: 긴급 속보
+on:
+  schedule: [{cron: '*/5 * * * *'}]
+  workflow_dispatch:
+  push: {branches: [main], paths: [breaking.py, .github/workflows/breaking.yml]}
+permissions: {contents: write}
+concurrency: {group: breaking, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: live, path: live}
+      - run: python3 breaking.py live/breaking.json
+      - working-directory: live
+        run: |
+          git add breaking.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=breaking-bot -c user.email=breaking-bot@users.noreply.github.com commit -qm "속보 갱신"
+          git push -q origin HEAD:live

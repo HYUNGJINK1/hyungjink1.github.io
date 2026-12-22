@@ -6,3 +6,4 @@
 - `python3 build.py`: `days/`를 읽어 저장소 최상위에 웹페이지를 만듭니다. HTML 파일은 직접 고치지 않습니다.
 - `google3c033f4f54247dca.html`: 구글 소유권 확인 파일이니 지우지 않습니다
 - GitHub Pages 설정: `main` 브랜치, `/ (root)` 폴더
+- `breaking.py`, `.github/workflows/breaking.yml`: 언론사 RSS에서 속보 제목을 5분 간격으로 모아 `live` 브랜치의 `breaking.json`에 올립니다. `live` 브랜치를 지우면 속보가 나오지 않습니다
