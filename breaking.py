@@ -1,5 +1,5 @@
 """언론사 RSS에서 [속보]·[긴급] 제목만 골라 JSON으로 저장. 사용: python3 breaking.py 저장할파일
-.github/workflows/breaking.yml 이 자동으로 실행하고 결과를 live 브랜치에 올린다. 본문은 가져오지 않는다."""
+.github/workflows/breaking.yml 이 자동으로 실행하고 결과를 live 브랜치에 올린다. 본문은 가져오지 않는다. 바뀐 것이 없으면 파일을 그대로 둔다."""
 import sys,re,json,html,urllib.request,datetime as dt,concurrent.futures as cf
 import xml.etree.ElementTree as X
 from email.utils import parsedate_to_datetime
