@@ -27,8 +27,10 @@ def one(k):
     txt=re.sub(r'<(script|style)\b.*?</\1>',' ',raw,flags=re.S); txt=re.sub(r'<[^>]+>',' ',txt)
     bad=[]
     if flat(k['title']) not in flat(raw): bad.append('제목이 원문과 다름')
-    m=re.match(r'(\d+)월 (\d+)일 (\d+):(\d+)',k['date'])
-    if not m or tuple(map(int,m.groups())) not in times(raw): bad.append('발행 시각을 원문에서 확인 못 함')
+    m=re.match(r'(\d+)월 (\d+)일 (\d+):(\d+)',k['date']); o=re.fullmatch(r'(\d+)월 (\d+)일',k['date'])
+    if k.get('official') and o:   # 공식 공지는 시각 없이 날짜만 나옴
+        if not re.search(r'20\d\d\D{1,3}0?%s\D{1,3}0?%s(?!\d)'%o.groups(),raw): bad.append('게시일을 원문에서 확인 못 함')
+    elif not m or tuple(map(int,m.groups())) not in times(raw): bad.append('발행 시각을 원문에서 확인 못 함')
     have=set(nums(txt))|set(nums(raw))
     for w in dict.fromkeys(nums(' '.join([k.get('num') or '',k.get('numLabel') or '']+k['sum']))):
         if w not in have: bad.append('원문에 없는 숫자 '+w)
