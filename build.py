@@ -42,7 +42,7 @@ def issue(d,j):
     watch=''.join(f'<div class="row"><b>{E(x["when"])}</b><span>{E(x["what"])} <a href="{url(x["url"])}" target="_blank" rel="noopener">{E(x["press"])}</a></span></div>' for x in j.get('watch') or [])
     return f'''<div class="w"><section class="lead"><div><p class="date">{nice(d)}</p><h1>{E(j["lead"])}</h1>{ul(j["points"])}</div>{ch}</section></div>
 <section class="figs"><div class="w"><h2>MD 참고 수치</h2><p>수치는 기사에서 확인한 값이고, 활용 제안은 AI 의견입니다.</p><div class="g">{figs}</div></div></section><div class="w"><div class="tabs">{"".join(f'<button data-c="{E(x)}" aria-pressed="{str(i==0).lower()}">{E(x)} {n}</button>' for i,(x,n) in enumerate(tabs))}</div></div>
-{sec('','온라인','이커머스 시장, 기업, 물류, 규제, 해외 소식',on)}{sec('off','오프라인','온라인 시장에 영향을 주는 매장 유통 소식',off)}'''+(f'<section class="watch"><div class="w"><h2>지켜볼 일정과 사건</h2>{watch}</div></section>' if watch else '')+sec('fun','스포츠·연예','쉬어 가는 소식 하나씩',fun)
+{sec('','온라인','이커머스 시장, 기업, 물류, 규제, 해외 소식',on)}{sec('off','오프라인','온라인 시장에 영향을 주는 매장 유통 소식',off)}'''+(f'<section class="watch"><div class="w"><h2>지켜볼 일정과 사건</h2>{watch}</div></section>' if watch else '')+sec('fun','스포츠·연예','일하다 쉬어 가는 소식',fun)
 JS='''<script>{const q=s=>[...document.querySelectorAll(s)];document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;q('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('article').forEach(a=>{const k=a.dataset.c;a.style.display=c=='전체'||c==k||(c=='온라인'&&!['오프라인','스포츠','연예'].includes(k))?'':'none'});q('.sec').forEach(s=>s.style.display=[...s.querySelectorAll('article')].some(a=>!a.style.display)?'':'none')}}</script>'''
 (D/'.nojekyll').write_text(''); (D/'style.css').write_text(css)
 def nav(i,up):
