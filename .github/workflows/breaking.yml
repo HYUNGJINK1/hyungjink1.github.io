@@ -1,22 +1,18 @@
 name: 긴급 속보
+# GitHub 예약은 늦거나 건너뛸 때가 많아, 한 번 시작하면 약 50분 동안 5분 간격으로 스스로 반복한다.
+# 앞 실행이 끝나기 전에 온 예약은 줄을 서서 기다렸다가 이어받는다. 한국 시간 오전 1시~6시에는 새로 시작하지 않는다.
 on:
-  schedule: [{cron: '*/5 * * * *'}]
+  schedule: [{cron: '7,22,37,52 0-15,21-23 * * *'}]
   workflow_dispatch:
   push: {branches: [main], paths: [breaking.py, .github/workflows/breaking.yml]}
 permissions: {contents: write}
-concurrency: {group: breaking, cancel-in-progress: false}
+concurrency: {group: breaking, cancel-in-progress: "${{ github.event_name == 'push' }}"}
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with: {ref: live, path: live}
-      - run: python3 breaking.py live/breaking.json
-      - working-directory: live
-        run: |
-          git add breaking.json
-          git diff --cached --quiet && exit 0
-          git -c user.name=breaking-bot -c user.email=breaking-bot@users.noreply.github.com commit -qm "속보 갱신"
-          git push -q origin HEAD:live
+      - run: bash breaking.sh live
