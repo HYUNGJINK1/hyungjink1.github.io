@@ -31,7 +31,7 @@ def page(path,title,desc,body,up,nav,script=''):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd53d'/%3E%3Cpath d='M7 8h18v17H7z' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 17h12M10 21h7' stroke='%23c3180f' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap"><link rel="stylesheet" href="{up}style.css"></head><body><div class="today"><div class="w"><span id="views"><em>today : total :</em></span></div></div>
 <header class="w"><a class="brand" href="{up}index.html">{NAME}</a><nav aria-label="주요 메뉴">{nav}</nav></header><section id="flash" class="w" aria-label="긴급 속보" hidden><div><h2>긴급 속보</h2><ul></ul><p>언론사 속보 제목을 자동으로 모은 목록입니다. 속보는 뒤에 내용이 바뀔 수 있으니 원문을 확인하세요.</p></div></section><main>{body}</main>
-<footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 AI비서가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.</footer>{script}{COUNT}{FLASH}</body></html>'''
+<footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 김형진님의 AI비서가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.</footer>{script}{COUNT}{FLASH}</body></html>'''
     f=D/path; f=f/'index.html' if path=='' or path.endswith('/') else f; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(h)
 # 바닥글 문구는 운영자가 이름까지 직접 정한 것이므로 바꾸거나 지우지 말 것
 def card(k):
