@@ -36,14 +36,20 @@ def issue(d,j):
         mx=max(float(r[1]) for r in c['rows']) or 1
         ch=f'<div><h3>{E(c["title"])}</h3>'+''.join(f'<div class="bar"><span>{E(r[0])}</span><i style="width:{max(1,float(r[1])/mx*100):.1f}%"></i><b>{E(r[2])}</b></div>' for r in c['rows'])+f'<small>{E(c["source"])}</small></div>'
     SIDE=('오프라인','스포츠','연예'); fun=[k for k in j['clips'] if k['cat'] in ('스포츠','연예')]; on=[k for k in j['clips'] if k['cat'] not in SIDE]; off=[k for k in j['clips'] if k['cat']=='오프라인']
-    tabs=[('전체',len(on+off+fun)),('온라인',len(on))]+([('오프라인',len(off))] if off else [])+[(x,sum(k['cat']==x for k in on)) for x in dict.fromkeys(k['cat'] for k in on)]+[(x,sum(k['cat']==x for k in fun)) for x in dict.fromkeys(k['cat'] for k in fun)]
+    tabs=[('전체',len(on+off+fun)),('온라인',len(on))]+([('오프라인',len(off))] if off else [])+[(x,sum(k['cat']==x for k in on)) for x in dict.fromkeys(k['cat'] for k in on)]+([('스포츠·연예',len(fun))] if fun else [])
     sec=lambda cls,n,t,a:f'<section class="sec {cls}"><div class="w"><h2>{n}</h2><p class="d">{t}</p><div class="clips">{"".join(map(card,a))}</div></div></section>' if a else ''
     figs=''.join(f'<div><b>{E(f["v"])}</b><span>{E(f["l"])}</span>'+(f'<p><span>MD 활용</span> {E(f["u"])}</p>' if f.get('u') else '')+'</div>' for f in j.get('figures') or [])
+    us=j.get('users'); users=''
+    if us:
+        def grp(g):
+            m=max(float(r[1]) for r in g['rows'])
+            return f'<div><h3>{E(g["title"])}</h3>'+''.join(f'<div class="bar"><span>{E(r[0])}</span><i style="width:{max(1,float(r[1])/m*100):.1f}%"></i><b>{E(r[2])}</b><em class="{"up" if r[3].startswith("+") else ""}">{E(r[3])}</em></div>' for r in g['rows'])+f'<small>{E(g["note"])} <a href="{url(g["url"])}" target="_blank" rel="noopener">{E(g["press"])}</a></small></div>'
+        users=f'<section class="users"><div class="w"><h2>채널별 이용자 수</h2><p>{E(us["note"])}</p><div class="g">{"".join(map(grp,us["groups"]))}</div></div></section>'
     watch=''.join(f'<div class="row"><b>{E(x["when"])}</b><span>{E(x["what"])} <a href="{url(x["url"])}" target="_blank" rel="noopener">{E(x["press"])}</a></span></div>' for x in j.get('watch') or [])
     return f'''<div class="w"><section class="lead"><div><p class="date">{nice(d)}</p><h1>{E(j["lead"])}</h1>{ul(j["points"])}</div>{ch}</section></div>
-<section class="figs"><div class="w"><h2>MD 참고 수치</h2><p>수치는 기사에서 확인한 값이고, 활용 제안은 AI 의견입니다.</p><div class="g">{figs}</div></div></section><div class="w"><div class="tabs">{"".join(f'<button data-c="{E(x)}" aria-pressed="{str(i==0).lower()}">{E(x)} {n}</button>' for i,(x,n) in enumerate(tabs))}</div></div>
+<section class="figs"><div class="w"><h2>MD 참고 수치</h2><p>수치는 기사에서 확인한 값이고, 활용 제안은 AI 의견입니다.</p><div class="g">{figs}</div></div></section>{users}<div class="w"><div class="tabs">{"".join(f'<button data-c="{E(x)}" aria-pressed="{str(i==0).lower()}">{E(x)} {n}</button>' for i,(x,n) in enumerate(tabs))}</div></div>
 {sec('','온라인','이커머스 시장, 기업, 물류, 규제, 해외 소식',on)}{sec('off','오프라인','온라인 시장에 영향을 주는 매장 유통 소식',off)}'''+(f'<section class="watch"><div class="w"><h2>지켜볼 일정과 사건</h2>{watch}</div></section>' if watch else '')+sec('fun','스포츠·연예','일하다 쉬어 가는 소식',fun)
-JS='''<script>{const q=s=>[...document.querySelectorAll(s)];document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;q('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('article').forEach(a=>{const k=a.dataset.c;a.style.display=c=='전체'||c==k||(c=='온라인'&&!['오프라인','스포츠','연예'].includes(k))?'':'none'});q('.sec').forEach(s=>s.style.display=[...s.querySelectorAll('article')].some(a=>!a.style.display)?'':'none')}}</script>'''
+JS='''<script>{const q=s=>[...document.querySelectorAll(s)];document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;q('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('article').forEach(a=>{const k=a.dataset.c;a.style.display=c=='전체'||c==k||(c=='온라인'&&!['오프라인','스포츠','연예'].includes(k))||(c=='스포츠·연예'&&['스포츠','연예'].includes(k))?'':'none'});q('.sec').forEach(s=>s.style.display=[...s.querySelectorAll('article')].some(a=>!a.style.display)?'':'none')}}</script>'''
 (D/'.nojekyll').write_text(''); (D/'style.css').write_text(css)
 def nav(i,up):
     n=f'<a href="{up}{order[i+1]}/index.html">이전 호</a>' if i+1<len(order) else ''
