@@ -1,0 +1,43 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffd53d,#211c08);--ink:light-dark(#17140a,#f6efd8);--paper:light-dark(#fff,#332d17);--red:light-dark(#c3180f,#ff8a78);--soft:light-dark(#5b5540,#c9bf9d);--line:light-dark(#d9d4c4,#554c2c);--band:light-dark(#17140a,#0f0d04);--tape:light-dark(#f29b8c,#8a4338)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:24px 16px}
+h1{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans","Noto Sans KR",sans-serif;margin:0}
+nav{display:flex;gap:8px;align-items:center}
+button,select{font:500 16px "Noto Sans KR",sans-serif;min-height:44px;min-width:44px;padding:0 14px;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:0;cursor:pointer}
+select option{background:var(--paper);color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lead{background:var(--paper);padding:clamp(20px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px}
+.lead h2{font:900 clamp(26px,3.8vw,42px)/1.25 "Noto Serif KR",serif;margin:0 0 16px}
+.lead ul{margin:0;padding-left:1.2em}.lead li{margin:6px 0}
+h3{margin:0 0 12px;font-size:18px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 6em;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.bar i{display:block;height:22px;background:var(--ink)}.bar:first-of-type i{background:var(--red)}.bar b{text-align:right}
+small,.src{font-size:13px;color:var(--soft)}
+.figs{background:var(--band);color:#fff;margin-bottom:28px}
+.figs .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 28px;padding-block:24px}
+.figs b{display:block;font:400 clamp(26px,3.4vw,38px)/1.15 "Black Han Sans",sans-serif;color:#ffd53d}.figs span{font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.clips{columns:3 330px;column-gap:28px}
+article{break-inside:avoid;background:var(--paper);padding:30px 22px 20px;margin:12px 0 32px;position:relative;display:inline-block;width:100%}
+article::before{content:"";position:absolute;top:-11px;left:calc(50% - 44px);width:88px;height:24px;background:var(--tape);transform:rotate(-2deg)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);border-bottom:2px solid var(--ink);padding-bottom:8px}.meta b{color:var(--ink)}
+article h3{font:900 21px/1.4 "Noto Serif KR",serif;margin:14px 0}
+article h3 a{color:inherit;text-decoration:none}article h3 a:hover{text-decoration:underline}
+.num{border-block:1px solid var(--line);padding:10px 0;margin:0 0 12px;font-size:14px}.num b{display:block;font:400 30px/1.2 "Black Han Sans",sans-serif;color:var(--red)}
+article ul{padding-left:1.15em;margin:0 0 12px}article li{margin:5px 0}
+.why{margin:0 0 10px;font-weight:500}.why span{color:var(--red);font-weight:700}
+article>a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700}
+.sec{padding-block:0 12px}.sec h2{font:400 clamp(28px,4vw,40px)/1.1 "Black Han Sans",sans-serif;margin:0 0 6px}.sec p.d{margin:0 0 20px}.off{background:light-dark(#f29b8c,#40201a);padding-block:36px 12px;--tape:light-dark(#ffd53d,#7a6413)}
+.off .clips{columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px;align-items:start}
+.watch{background:var(--paper);padding-block:28px}.watch a{color:inherit}
+.row{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding:12px 0}
+footer{padding-block:24px 40px;font-size:14px}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:500}nav a:hover{background:var(--ink);color:var(--bg)}
+.date{margin:0 0 8px;font-weight:700}.lead h1{font:900 clamp(26px,3.8vw,42px)/1.25 "Noto Serif KR",serif;margin:0 0 16px}.brand{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans",sans-serif}
+.list{background:var(--paper);padding:clamp(20px,3.5vw,44px);margin-bottom:32px}.list h1{margin:0 0 20px}.list a{color:inherit;font-weight:700}footer a{color:inherit}

@@ -1,1 +1,7 @@
-# hyungjink1.github.io
+# 이커머스 신문 스크랩
+
+매일 아침 온라인과 오프라인 유통 기사를 골라 요약하는 사이트입니다: https://hyungjink1.github.io
+
+- `days/날짜.json`: 하루치 내용
+- `python3 build.py`: `days/`를 읽어 저장소 최상위에 웹페이지를 만듭니다. HTML 파일은 직접 고치지 않습니다.
+- GitHub Pages 설정: `main` 브랜치, `/ (root)` 폴더
