@@ -15,6 +15,7 @@ header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inl
 .clips,.off .clips,.fun .clips{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px;align-items:stretch}.off .clips{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 .users{margin:0;border-top:1px solid var(--line)}.figs div.g{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .users details{margin-top:20px;border-top:1px solid var(--line)}.users summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline}.users details .g{padding-top:12px}
+.chs{margin:8px 0 24px;background:var(--paper);padding:22px 22px 10px}.chs h3{font:400 24px/1.2 "Black Han Sans",sans-serif;margin:0 0 10px}.chs .row{grid-template-columns:7.5em minmax(0,1fr) auto;align-items:baseline}.chs small a{color:inherit}@media(max-width:760px){.chs .row{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){article{padding:24px 18px 10px;margin:12px 0 22px}article h3{font-size:19px}.num b{font-size:26px}}'''
 # 조회수: 같은 기기는 하루 한 번만 today(한국 날짜별)와 total(누적)에 더하고, 그날 다시 열면 숫자만 읽음. 표시를 먼저 남기고 세므로 중간에 끊겨도 두 번 세지 않으며, 표시를 못 남기는 기기는 세지 않음. 무료 카운터(abacus)가 응답하지 않으면 안내를 보여 줌
 COUNT='''<script>(async()=>{const t=document.getElementById('views');if(location.hostname!='hyungjink1.github.io')return;const d=new Date(Date.now()+324e5).toISOString().slice(0,10);const kept=()=>{try{if(localStorage.getItem('seen2')==d)return true}catch{}return document.cookie.includes('seen2='+d)};
@@ -50,7 +51,9 @@ def issue(d,j):
         ch=f'<div><h3>{E(c["title"])}</h3>'+''.join(f'<div class="bar"><span>{E(r[0])}</span><i style="width:{max(1,float(r[1])/mx*100):.1f}%"></i><b>{E(r[2])}</b></div>' for r in c['rows'])+f'<small>{E(c["source"])}</small></div>'
     SIDE=('오프라인','스포츠','연예'); fun=[k for k in j['clips'] if k['cat'] in ('스포츠','연예')]; on=[k for k in j['clips'] if k['cat'] not in SIDE]; off=[k for k in j['clips'] if k['cat']=='오프라인']
     tabs=[('전체',len(on+off+fun)),('온라인',len(on))]+([('오프라인',len(off))] if off else [])+[(x,sum(k['cat']==x for k in on)) for x in dict.fromkeys(k['cat'] for k in on)]+([('스포츠·연예',len(fun))] if fun else [])
-    sec=lambda cls,n,t,a:f'<section class="sec {cls}"><div class="w"><h2>{n}</h2><p class="d">{t}</p><div class="clips">{"".join(map(card,a))}</div></div></section>' if a else ''
+    chs=''.join(f'<div class="row"><b>{E(x["ch"])}</b><span>{E(x["t"])}</span><small><a href="{url(x["url"])}" target="_blank" rel="noopener">{E(x["press"])}</a> · {E(x["date"])}</small></div>' for x in j.get('channels') or [])
+    chs=f'<div class="chs"><h3>채널별 소식</h3>{chs}</div>' if chs else ''
+    sec=lambda cls,n,t,a,more='':f'<section class="sec {cls}"><div class="w"><h2>{n}</h2><p class="d">{t}</p><div class="clips">{"".join(map(card,a))}</div>{more}</div></section>' if a else ''
     figs=''.join(f'<div><b>{E(f["v"])}</b><span>{E(f["l"])}</span>'+(f'<p><span>이렇게 활용</span> {E(f["u"])}</p>' if f.get('u') else '')+'</div>' for f in j.get('figures') or [])
     us=j.get('users'); users=''
     if us:
@@ -61,8 +64,8 @@ def issue(d,j):
     watch=''.join(f'<div class="row"><b>{E(x["when"])}</b><span>{E(x["what"])} <a href="{url(x["url"])}" target="_blank" rel="noopener">{E(x["press"])}</a></span></div>' for x in j.get('watch') or [])
     return f'''<div class="w"><section class="lead"><div><p class="date">{nice(d)}</p><h1>{E(j["lead"])}</h1>{ul(j["points"])}</div>{ch}</section></div>
 <section class="figs"><div class="w"><h2>오늘의 판매 신호</h2><p>지금 무엇이 팔리고 어디로 고객이 움직이는지 보여 주는 숫자입니다. 수치는 기사에서 확인했고, 활용 제안은 AI 의견입니다.</p><div class="g">{figs}</div></div></section><div class="w"><div class="tabs">{"".join(f'<button data-c="{E(x)}" aria-pressed="{str(i==0).lower()}">{E(x)} {n}</button>' for i,(x,n) in enumerate(tabs))}</div></div>
-{sec('','온라인','국내 이커머스와, 국내 판매에 이어지는 해외직구·해외 진출 소식',on)}{sec('off','오프라인','온라인 시장에 영향을 주는 매장 유통 소식',off)}'''+(f'<section class="watch"><div class="w"><h2>지켜볼 일정과 사건</h2>{watch}</div></section>' if watch else '')+users+sec('fun','스포츠·연예','일하다 쉬어 가는 소식',fun)
-JS='''<script>{const q=s=>[...document.querySelectorAll(s)];document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;q('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('article').forEach(a=>{const k=a.dataset.c;a.style.display=c=='전체'||c==k||(c=='온라인'&&!['오프라인','스포츠','연예'].includes(k))||(c=='스포츠·연예'&&['스포츠','연예'].includes(k))?'':'none'});q('.sec').forEach(s=>s.style.display=[...s.querySelectorAll('article')].some(a=>!a.style.display)?'':'none')}}
+{sec('','온라인','국내 이커머스와, 국내 판매에 이어지는 해외직구·해외 진출 소식',on,chs)}{sec('off','오프라인','온라인 시장에 영향을 주는 매장 유통 소식',off)}'''+(f'<section class="watch"><div class="w"><h2>지켜볼 일정과 사건</h2>{watch}</div></section>' if watch else '')+users+sec('fun','스포츠·연예','일하다 쉬어 가는 소식',fun)
+JS='''<script>{const q=s=>[...document.querySelectorAll(s)];document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;q('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('article').forEach(a=>{const k=a.dataset.c;a.style.display=c=='전체'||c==k||(c=='온라인'&&!['오프라인','스포츠','연예'].includes(k))||(c=='스포츠·연예'&&['스포츠','연예'].includes(k))?'':'none'});q('.chs').forEach(x=>x.style.display=c=='전체'||c=='온라인'?'':'none');q('.sec').forEach(s=>s.style.display=[...s.querySelectorAll('article')].some(a=>!a.style.display)?'':'none')}}
 try{localStorage.removeItem('reader');localStorage.removeItem('unsent');sessionStorage.removeItem('previewed')}catch{}</script>'''  # 끝줄: 없앤 이름 팝업이 기기에 남긴 이름을 지움
 # 긴급 속보: breaking.py 가 live 브랜치에 올린 목록을 1분마다 읽음. 팝업은 pop 이 true 이고 2시간 안에 나온 것만, 같은 소식은 한 번만
 LIVE='https://raw.githubusercontent.com/HYUNGJINK1/hyungjink1.github.io/live/breaking.json'

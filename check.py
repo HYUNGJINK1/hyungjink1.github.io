@@ -36,7 +36,8 @@ def one(k):
 if __name__=='__main__':
     d=json.load(open(sys.argv[1])); n=0
     with cf.ThreadPoolExecutor(8) as p:
-        for k,bad in p.map(one,d['clips']):
+        ch=[{**c,'sum':[c['t']]} for c in d.get('channels') or []]   # 채널별 소식도 기사와 똑같이 대조
+        for k,bad in p.map(one,d['clips']+ch):
             n+=bool(bad); print('확인 필요' if bad else '일치',k['press'],'|',k['title'][:34],'|',', '.join(bad))
     for g in (d.get('users') or {}).get('groups',[]):   # 채널별 이용자 수: 값과 증감이 출처 기사에 있는지
         raw=get(g['url'])
@@ -45,4 +46,4 @@ if __name__=='__main__':
             t=re.sub(r'<[^>]+>',' ',raw); have=set(nums(t))
             bad=[r[0]+' '+x for r in g['rows'] for x in [str(int(r[1]))]+nums(r[3]) if x not in have and x.rstrip('0') not in have]
         n+=bool(bad); print('확인 필요' if bad else '일치','이용자 수 |',g['title'],'|',', '.join(bad))
-    print(len(d['clips']),'건 중 확인 필요',n)
+    print(len(d['clips'])+len(ch),'건 중 확인 필요',n)
