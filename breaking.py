@@ -35,7 +35,7 @@ def pick(items,now):
         g=grams(x['t'])
         if g and all(len(g&k)/min(len(g),len(k))<.5 for _,k in keep): keep.append((x,g))
     r=[dict(x,pop=bool(POP.search(x['t']))) for x,_ in reversed(keep)]
-    return sorted([x for x in r if x['pop']][:MAX//2]+[x for x in r if not x['pop']][:MAX//2],key=lambda x:x['d'],reverse=True)
+    return sorted([x for x in r if x['pop']][:MAX//2]+[x for x in r if not x['pop']][:MAX//2],key=lambda x:(x['pop'],x['d']),reverse=True)  # 온라인 판매·안전 소식을 먼저, 그 안에서 최신순
 if __name__=='__main__':
     with cf.ThreadPoolExecutor(6) as p: res=list(p.map(read,FEEDS.items()))
     if all(r is None for r in res): sys.exit('모든 RSS를 읽지 못함')

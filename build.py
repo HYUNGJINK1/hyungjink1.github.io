@@ -13,10 +13,10 @@ header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inl
 #pop{position:fixed;z-index:9;right:16px;bottom:16px;width:min(400px,calc(100vw - 32px));box-sizing:border-box;background:var(--paper);color:var(--ink);border:3px solid var(--red);padding:14px 18px 18px;box-shadow:0 10px 36px #0006}#pop div{display:flex;justify-content:space-between;align-items:center}#pop b{font:400 22px/1 "Black Han Sans",sans-serif;color:var(--red)}#pop button{font:inherit;font-size:15px;color:inherit;background:none;border:0;min-height:44px;padding:0 4px 0 16px;text-decoration:underline;cursor:pointer}#pop a{display:block;color:inherit;font-weight:700;font-size:18px;line-height:1.45;margin:2px 0 6px}
 .today span span{margin-left:18px}.today em{font-style:normal;opacity:.8}'''
 # 조회수: 같은 기기는 하루 한 번만 today(한국 날짜별)와 total(누적)에 더하고, 그날 다시 열면 숫자만 읽음. 표시를 먼저 남기고 세므로 중간에 끊겨도 두 번 세지 않으며, 표시를 못 남기는 기기는 세지 않음. 무료 카운터(abacus)가 응답하지 않으면 안내를 보여 줌
-COUNT='''<script>(async()=>{const t=document.getElementById('views');if(location.hostname!='hyungjink1.github.io')return;const d=new Date(Date.now()+324e5).toISOString().slice(0,10);const kept=()=>{try{if(localStorage.getItem('visited')==d)return true}catch{}return document.cookie.includes('visited='+d)};
-let seen=kept();if(!seen){try{localStorage.setItem('visited',d)}catch{}document.cookie='visited='+d+';path=/;max-age=172800;SameSite=Lax;Secure';if(!kept())seen=true}
+COUNT='''<script>(async()=>{const t=document.getElementById('views');if(location.hostname!='hyungjink1.github.io')return;const d=new Date(Date.now()+324e5).toISOString().slice(0,10);const kept=()=>{try{if(localStorage.getItem('seen2')==d)return true}catch{}return document.cookie.includes('seen2='+d)};
+let seen=kept();if(!seen){try{localStorage.setItem('seen2',d)}catch{}document.cookie='seen2='+d+';path=/;max-age=172800;SameSite=Lax;Secure';if(!kept())seen=true}
 const n=async k=>{const r=await fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/hyungjink1-scrap/'+k,{signal:AbortSignal.timeout(8000)});if(r.status==404)return 0;if(!r.ok)throw 0;return Number((await r.json()).value).toLocaleString('ko-KR')};
-try{const [a,b]=await Promise.all([n('day-'+d),n('total')]);t.innerHTML=`today :<b>${a}</b><span>total :<b>${b}</b></span>`}catch{t.innerHTML='<em>조회수를 불러오지 못했습니다</em>'}})()</script>'''
+try{const [a,b]=await Promise.all([n('v2-day-'+d),n('v2-total')]);t.innerHTML=`today :<b>${a}</b><span>total :<b>${b}</b></span>`}catch{t.innerHTML='<em>조회수를 불러오지 못했습니다</em>'}})()</script>'''
 days={p.stem:json.loads(p.read_text()) for p in sorted((R/'days').glob('*.json'),reverse=True)}
 order=list(days)
 def nice(d):
