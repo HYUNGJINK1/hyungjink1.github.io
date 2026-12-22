@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hyungjink1.github.io/ecommerce-news-scrap/sitemap.xml
