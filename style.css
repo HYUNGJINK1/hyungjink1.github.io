@@ -45,4 +45,4 @@ footer{padding-block:24px 40px;font-size:14px}
 header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:500}nav a:hover{background:var(--ink);color:var(--bg)}
 .date{margin:0 0 8px;font-weight:700}.lead h1{font:900 clamp(26px,3.8vw,42px)/1.25 "Noto Serif KR",serif;margin:0 0 16px}.brand{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans",sans-serif}
 .list{background:var(--paper);padding:clamp(20px,3.5vw,44px);margin-bottom:32px}.list h1{margin:0 0 20px}.list a{color:inherit;font-weight:700}footer a{color:inherit}
-.today{background:var(--band);color:#fff;font-size:15px;min-height:40px;display:flex;align-items:center}.today .w{width:100%}.today b{color:#ffd53d;font-size:18px;margin:0 2px 0 6px}.today span span{margin-left:16px}.today em{font-style:normal;opacity:.8}
+.today{background:var(--band);color:#fff;font-size:15px;min-height:40px;display:flex;align-items:center}.today .w{width:100%}.today b{color:#ffd53d;font-size:18px;margin:0 2px 0 6px}.today em{font-style:normal;opacity:.8}

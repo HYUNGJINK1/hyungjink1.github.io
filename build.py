@@ -9,11 +9,10 @@ css=(R/'base.css').read_text()+'''
 header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:500}nav a:hover{background:var(--ink);color:var(--bg)}
 .date{margin:0 0 8px;font-weight:700}.lead h1{font:900 clamp(26px,3.8vw,42px)/1.25 "Noto Serif KR",serif;margin:0 0 16px}.brand{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans",sans-serif}
 .list{background:var(--paper);padding:clamp(20px,3.5vw,44px);margin-bottom:32px}.list h1{margin:0 0 20px}.list a{color:inherit;font-weight:700}footer a{color:inherit}
-.today{background:var(--band);color:#fff;font-size:15px;min-height:40px;display:flex;align-items:center}.today .w{width:100%}.today b{color:#ffd53d;font-size:18px;margin:0 2px 0 6px}.today span span{margin-left:16px}.today em{font-style:normal;opacity:.8}'''
-# 방문자 수: 기기마다 하루 한 번만 더함. 날짜는 한국 시간. 무료 카운터(abacus)가 응답하지 않으면 숫자 대신 안내를 보여 줌
-COUNT='''<script>(async()=>{const t=document.getElementById('today');if(location.hostname!='hyungjink1.github.io')return;const d=new Date(Date.now()+324e5).toISOString().slice(0,10),K='visited',U='https://abacus.jasoncameron.dev/';let seen='';try{seen=localStorage.getItem(K)}catch{}
-const n=async k=>{const r=await fetch(U+(seen==d?'get':'hit')+'/hyungjink1-scrap/'+k,{signal:AbortSignal.timeout(8000)});if(r.status==404)return 0;if(!r.ok)throw 0;return (await r.json()).value};
-try{const [a,b]=await Promise.all([n('day-'+d),n('total')]);try{localStorage.setItem(K,d)}catch{}const f=x=>Number(x).toLocaleString('ko-KR');t.innerHTML=`오늘<b>${f(a)}</b>명<span>전체<b>${f(b)}</b>명</span>`}catch{t.innerHTML='<em>방문자 수를 불러오지 못했습니다</em>'}})()</script>'''
+.today{background:var(--band);color:#fff;font-size:15px;min-height:40px;display:flex;align-items:center}.today .w{width:100%}.today b{color:#ffd53d;font-size:18px;margin:0 2px 0 6px}.today em{font-style:normal;opacity:.8}'''
+# 전체 조회수: 페이지를 열 때마다 1씩 더함. 무료 카운터(abacus)가 응답하지 않으면 숫자 대신 안내를 보여 줌
+COUNT='''<script>(async()=>{const t=document.getElementById('views');if(location.hostname!='hyungjink1.github.io')return;try{localStorage.removeItem('visited')}catch{}
+try{const r=await fetch('https://abacus.jasoncameron.dev/hit/hyungjink1-scrap/total',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;t.innerHTML=`전체 조회수<b>${Number((await r.json()).value).toLocaleString('ko-KR')}</b>회`}catch{t.innerHTML='<em>조회수를 불러오지 못했습니다</em>'}})()</script>'''
 days={p.stem:json.loads(p.read_text()) for p in sorted((R/'days').glob('*.json'),reverse=True)}
 order=list(days)
 def nice(d):
@@ -26,7 +25,7 @@ def page(path,title,desc,body,up,nav,script=''):
     h=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">{VERIFY}{canon}{feed}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd53d'/%3E%3Cpath d='M7 8h18v17H7z' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 17h12M10 21h7' stroke='%23c3180f' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap"><link rel="stylesheet" href="{up}style.css"></head><body><div class="today"><div class="w"><span id="today"><em>오늘 방문자</em></span></div></div>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap"><link rel="stylesheet" href="{up}style.css"></head><body><div class="today"><div class="w"><span id="views"><em>전체 조회수</em></span></div></div>
 <header class="w"><a class="brand" href="{up}index.html">{NAME}</a><nav aria-label="주요 메뉴">{nav}</nav></header><main>{body}</main>
 <footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 AI(Claude)가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.</footer>{script}{COUNT}</body></html>'''
     f=D/path; f=f/'index.html' if path=='' or path.endswith('/') else f; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(h)
