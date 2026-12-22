@@ -8,8 +8,12 @@ KST=dt.timezone(dt.timedelta(hours=9)); HOURS=24; MAX=5
 FEEDS={'연합뉴스':'https://www.yna.co.kr/rss/news.xml','뉴시스':'https://www.newsis.com/RSS/sokbo.xml','SBS':'https://news.sbs.co.kr/news/newsflashRssFeed.do?plink=RSSREADER','한국경제':'https://www.hankyung.com/feed/all-news','경향신문':'https://www.khan.co.kr/rss/rssdata/total_news.xml','조선일보':'https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml'}
 FLAG=re.compile(r'^\s*[\[(<【]\s*(속보|긴급|긴급속보|1보)\s*[\])>】]\s*')
 # 팝업까지 띄울 소식: 온라인 판매에 영향이 있거나 안전에 관한 것. 나머지 속보는 목록에만 나온다
-POP=re.compile(r'쿠팡|네이버|카카오|이커머스|전자상거래|온라인|플랫폼|택배|물류|배송|유통|홈플러스|이마트|롯데|신세계|G마켓|11번가|무신사|올리브영|다이소|컬리|알리익스프레스|테무|쉬인|아마존|공정위|소비자|개인정보|해킹|관세|환율|금리|물가|결제|통신 ?장애|먹통|지진|태풍|호우|대설|폭설|한파|정전|재난|경보|대피')
+POP=re.compile(r'쿠팡|네이버|카카오|이커머스|전자상거래|온라인|플랫폼|택배|물류|배송|유통|홈플러스|이마트|롯데|신세계|G마켓|11번가|무신사|올리브영|다이소|컬리|알리익스프레스|테무|쉬인|아마존|공정위|소비자|개인정보|해킹|관세|금리|물가|결제|통신 ?장애|먹통|지진|태풍|호우|대설|폭설|한파|정전|재난|경보|대피')
 SKIP=re.compile(r'자살|극단적|성폭|성추행|성범죄|시신|살해|살인|\[부고\]|\[인사\]')
+# 환율·증시·유가의 일상 시세는 언론사가 속보로 달아도 뺀다. 거래 중단이나 폭락처럼 이례적인 일만 남긴다
+MARKET=re.compile(r'(환율|코스피|코스닥|증시|다우|나스닥|S&P|비트코인|유가|WTI|금값|국고채).*\d|\d\s*(%|포인트|원|달러).*(마감|출발|개장|장중|거래 ?마쳐|거래 ?마쳤)|(마감|출발|개장|장중).*\d\s*(%|포인트)')
+RARE=re.compile(r'서킷 ?브레이커|사이드카|거래 ?(중단|정지)|폭락|폭등|사상 ?(최고|최저|최대)|시장 ?개입')
+def routine(t): return bool(MARKET.search(t)) and not RARE.search(t)
 def when(s):
     try: d=parsedate_to_datetime(s)
     except Exception:
@@ -29,7 +33,7 @@ def read(a):
 def grams(t):
     t=re.sub(r'[^가-힣A-Za-z0-9]','',t); return {t[i:i+2] for i in range(len(t)-1)}
 def pick(items,now):
-    items=[x for x in items if dt.timedelta(minutes=-10)<=now-dt.datetime.fromisoformat(x['d'])<=dt.timedelta(hours=HOURS)]
+    items=[x for x in items if not SKIP.search(x['t']) and not routine(x['t']) and dt.timedelta(minutes=-10)<=now-dt.datetime.fromisoformat(x['d'])<=dt.timedelta(hours=HOURS)]
     keep=[]
     for x in sorted(items,key=lambda x:x['d']):  # 같은 사건은 가장 먼저 보도한 것만
         g=grams(x['t'])
