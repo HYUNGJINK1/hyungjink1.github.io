@@ -1,6 +1,7 @@
 """days/*.json -> 저장소 최상위의 정적 웹사이트. 사용: python3 build.py"""
 import json,re,datetime as dt
-from html import escape as E
+from html import escape as E,unescape
+from urllib.parse import quote
 from pathlib import Path
 R=Path(__file__).parent; D=R; BASE='https://hyungjink1.github.io'
 VERIFY='<meta name="naver-site-verification" content="30c6d57f2276fd9c92f4b9eab8aa2814722bebd9">'  # 검색 등록 소유확인, 지우지 말 것
@@ -16,7 +17,7 @@ header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inl
 .users{margin:0;border-top:1px solid var(--line)}.figs div.g{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .users details{margin-top:20px;border-top:1px solid var(--line)}.users summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline}.users details .g{padding-top:12px}
 .chs{padding-block:28px 32px}.chs h2{font:400 clamp(28px,4vw,40px)/1.1 "Black Han Sans",sans-serif;margin:0 0 4px}.chs h2+p{margin:0 0 14px}.chbar{display:flex;flex-wrap:wrap;gap:8px}.chbar button{background:var(--paper)}.chbar button[aria-pressed=true]{background:var(--ink)}
-.chs h3.t{font:400 24px/1.2 "Black Han Sans",sans-serif;margin:24px 0 12px}.chs h3.t small{font:400 14px "Noto Sans KR",sans-serif;margin-left:8px}.chg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.chs h3.t{font:400 24px/1.2 "Black Han Sans",sans-serif;margin:24px 0 12px}.chs h3.t small{font:400 14px -apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;margin-left:8px}.chg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
 .chc{background:var(--paper);border-top:5px solid var(--ink)}.chc.ev{border-color:var(--red)}.chc summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}.chc summary::-webkit-details-marker{display:none}
 .chc .n{font:400 22px/1.2 "Black Han Sans",sans-serif}.chc .w2{font-size:14px;font-weight:700;text-align:right}.chc .h{grid-column:1/-1;font-size:15px;color:var(--soft)}.chc .big{font:400 23px/1.25 "Black Han Sans",sans-serif}.chc.ev .big{color:var(--red)}.chc .m{font-size:14px;text-decoration:underline;text-align:right}.chc .m::after{content:"자세히"}.chc[open] .m::after{content:"접기"}
 .chc dl{margin:0 18px;display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:6px 10px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}.chc dt{font-weight:700}.chc dd{margin:0}.chc>a{margin:4px 18px 6px;display:flex;flex-wrap:wrap;gap:0 10px;align-items:center;min-height:44px;color:var(--ink);font-weight:700}.chc>a small{color:var(--soft);font-weight:400}.chc[hidden],.chgr[hidden]{display:none}
@@ -35,15 +36,22 @@ def nice(d):
     x=dt.date.fromisoformat(d); return f'{x.year}년 {x.month}월 {x.day}일 ({"월화수목금토일"[x.weekday()]})'
 def url(u): return E(u) if re.match(r'https?://',u) else '#'
 def ul(a): return '<ul>'+''.join(f'<li>{E(x)}</li>' for x in a)+'</ul>'
+# 속도: 본문은 기기 글꼴을 쓰고, 제목 글꼴 2개는 그 페이지에 나온 글자만 받음(전체를 받으면 1.2MB). 화면을 먼저 띄운 뒤 글꼴을 입힘
+def fonts(h):
+    def link(fam,tags):
+        t=''.join(sorted(set(unescape(re.sub(r'<[^>]+>','',''.join(m[0] for m in re.finditer(tags,h,re.S)))))-{'\n'}))
+        return f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={fam}&display=swap&text={quote(t,safe="")}" media="print" onload="this.media=\'all\'">'
+    return '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'+link('Black+Han+Sans',r'<(h1|h2|b)[ >].*?</\1>|<a class="brand".*?</a>|<span class="(?:n|big)">.*?</span>')+link('Noto+Serif+KR:wght@900',r'<(h1|h3)[ >].*?</\1>')
 def page(path,title,desc,body,up,nav,script=''):
     canon=f'<link rel="canonical" href="{BASE}/{path}"><meta property="og:url" content="{BASE}/{path}">' if BASE else ''
     feed=f'<link rel="alternate" type="application/rss+xml" title="{NAME}" href="{up}feed.xml">' if BASE else ''
     h=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">{VERIFY}{canon}{feed}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd53d'/%3E%3Cpath d='M7 8h18v17H7z' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 17h12M10 21h7' stroke='%23c3180f' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap"><link rel="stylesheet" href="{up}style.css"></head><body><div class="today"><div class="w"><span id="views"><em>today : total :</em></span></div></div>
+{{FONTS}}<link rel="stylesheet" href="{up}style.css"></head><body><div class="today"><div class="w"><span id="views"><em>today : total :</em></span></div></div>
 <header class="w"><a class="brand" href="{up}index.html">{NAME}</a><nav aria-label="주요 메뉴">{nav}</nav></header><section id="flash" class="w" aria-label="긴급 속보" hidden><div><h2>긴급 속보</h2><ul></ul><p>언론사 속보 제목을 자동으로 모은 목록입니다. 속보는 뒤에 내용이 바뀔 수 있으니 원문을 확인하세요.</p></div></section><main>{body}</main>
 <footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 김형진님의 AI비서가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.</footer>{script}{COUNT}{FLASH}</body></html>'''
+    h=h.replace('{FONTS}',fonts(h))
     f=D/path; f=f/'index.html' if path=='' or path.endswith('/') else f; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(h)
 # 바닥글 문구는 운영자가 이름까지 직접 정한 것이므로 바꾸거나 지우지 말 것
 def card(k):
