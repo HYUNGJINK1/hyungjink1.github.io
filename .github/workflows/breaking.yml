@@ -1,12 +1,14 @@
 name: 긴급 속보
-# GitHub 예약은 늦거나 건너뛸 때가 많아, 한 번 시작하면 약 50분 동안 5분 간격으로 스스로 반복한다.
-# 앞 실행이 끝나기 전에 온 예약은 줄을 서서 기다렸다가 이어받는다. 한국 시간 오전 1시~6시에는 새로 시작하지 않는다.
+# 한 번 시작하면 약 50분 동안 5분 간격으로 반복하고, 끝나면 다음 실행을 스스로 시작한다. 한국 시간 오전 1시~6시에는 잇지 않는다.
+# 아침에는 매일 새 호(days/)가 올라올 때나 예약 시각에 다시 시작한다. GitHub 예약은 늦거나 건너뛸 때가 많아 보조로만 쓴다.
+# 같은 때에 두 개가 함께 돌지 않는다. 멈추려면 Actions 화면에서 이 워크플로를 Disable 한다.
 on:
   schedule: [{cron: '7,22,37,52 0-15,21-23 * * *'}]
   workflow_dispatch:
-  push: {branches: [main], paths: [breaking.py, .github/workflows/breaking.yml]}
-permissions: {contents: write}
-concurrency: {group: breaking, cancel-in-progress: "${{ github.event_name == 'push' }}"}
+    inputs: {seconds: {description: 시험용 실행 시간(초), required: false, default: ''}}
+  push: {branches: [main], paths: [breaking.py, breaking.sh, .github/workflows/breaking.yml, 'days/**']}
+permissions: {contents: write, actions: write}
+concurrency: {group: breaking, cancel-in-progress: "${{ github.event_name == 'push' || inputs.seconds != '' }}"}
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -15,4 +17,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with: {ref: live, path: live}
-      - run: bash breaking.sh live
+      - id: loop
+        env: {SEC: "${{ inputs.seconds }}"}
+        run: bash breaking.sh live "${SEC:-3000}"
+      - name: 다음 실행 잇기
+        if: ${{ !cancelled() && steps.loop.conclusion != 'skipped' }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          h=$(TZ=Asia/Seoul date +%-H)
+          if [ "$h" -ge 1 ] && [ "$h" -lt 6 ]; then echo "밤이라 잇지 않음"; exit 0; fi
+          gh workflow run breaking.yml --repo "$GITHUB_REPOSITORY" --ref main
