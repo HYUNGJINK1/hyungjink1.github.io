@@ -8,9 +8,7 @@ NAME='이커머스 신문 스크랩'; DESC='온라인과 오프라인 유통 기
 css=(R/'base.css').read_text()+'''
 header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:500}nav a:hover{background:var(--ink);color:var(--bg)}
 .date{margin:0 0 8px;font-weight:700}.lead h1{font:900 clamp(26px,3.8vw,42px)/1.25 "Noto Serif KR",serif;margin:0 0 16px}.brand{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans",sans-serif}
-.list{background:var(--paper);padding:clamp(20px,3.5vw,44px);margin-bottom:32px}.list h1{margin:0 0 20px}.list a{color:inherit;font-weight:700}footer a{color:inherit}
-#gate{border:0;padding:28px 24px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;background:var(--paper);color:var(--ink)}#gate::backdrop{background:#0009;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#gate h2{font:400 28px/1.2 "Black Han Sans",sans-serif;margin:0 0 8px}#gate p{margin:0 0 18px}#gate label{display:block;font-weight:700;margin-bottom:6px}#gate input{width:100%;box-sizing:border-box;min-height:48px;padding:0 12px;font:inherit;font-size:16px;color:inherit;background:transparent;border:2px solid var(--ink);border-radius:0}#gate button{width:100%;min-height:48px;margin-top:12px;font:inherit;font-weight:700;border:0;background:var(--ink);color:var(--paper);cursor:pointer}#gate small{display:block;margin-top:14px;color:var(--soft)}#gate .ok{display:flex;gap:10px;align-items:center;min-height:44px;margin:10px 0 0;font-weight:500}#gate .ok input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--red)}#gate .n{font-size:13px;color:var(--soft);margin:4px 0 0}html.locked{overflow:hidden}
-#who:not(:empty){display:block;margin-top:12px}#who button{font:inherit;color:inherit;background:none;border:0;padding:10px 6px;text-decoration:underline;cursor:pointer}'''
+.list{background:var(--paper);padding:clamp(20px,3.5vw,44px);margin-bottom:32px}.list h1{margin:0 0 20px}.list a{color:inherit;font-weight:700}footer a{color:inherit}'''
 days={p.stem:json.loads(p.read_text()) for p in sorted((R/'days').glob('*.json'),reverse=True)}
 order=list(days)
 def nice(d):
@@ -25,7 +23,7 @@ def page(path,title,desc,body,up,nav,script=''):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd53d'/%3E%3Cpath d='M7 8h18v17H7z' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 17h12M10 21h7' stroke='%23c3180f' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap"><link rel="stylesheet" href="{up}style.css"></head><body>
 <header class="w"><a class="brand" href="{up}index.html">{NAME}</a><nav aria-label="주요 메뉴">{nav}</nav></header><main>{body}</main>
-<footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 AI(Claude)가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.<span id="who"></span></footer>{script}</body></html>'''
+<footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 AI(Claude)가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.</footer>{script}</body></html>'''
     f=D/path; f=f/'index.html' if path=='' or path.endswith('/') else f; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(h)
 def card(k):
     num=f'<p class="num"><b>{E(k["num"])}</b>{E(k["numLabel"])}</p>' if k.get('num') else ''
@@ -51,19 +49,8 @@ def issue(d,j):
     return f'''<div class="w"><section class="lead"><div><p class="date">{nice(d)}</p><h1>{E(j["lead"])}</h1>{ul(j["points"])}</div>{ch}</section></div>
 <section class="figs"><div class="w"><h2>오늘의 판매 신호</h2><p>지금 무엇이 팔리고 어디로 고객이 움직이는지 보여 주는 숫자입니다. 수치는 기사에서 확인했고, 활용 제안은 AI 의견입니다.</p><div class="g">{figs}</div></div></section>{users}<div class="w"><div class="tabs">{"".join(f'<button data-c="{E(x)}" aria-pressed="{str(i==0).lower()}">{E(x)} {n}</button>' for i,(x,n) in enumerate(tabs))}</div></div>
 {sec('','온라인','이커머스 시장, 기업, 물류, 규제, 해외 소식',on)}{sec('off','오프라인','온라인 시장에 영향을 주는 매장 유통 소식',off)}'''+(f'<section class="watch"><div class="w"><h2>지켜볼 일정과 사건</h2>{watch}</div></section>' if watch else '')+sec('fun','스포츠·연예','일하다 쉬어 가는 소식',fun)
-JS='''<script>{const q=s=>[...document.querySelectorAll(s)];document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;q('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('article').forEach(a=>{const k=a.dataset.c;a.style.display=c=='전체'||c==k||(c=='온라인'&&!['오프라인','스포츠','연예'].includes(k))||(c=='스포츠·연예'&&['스포츠','연예'].includes(k))?'':'none'});q('.sec').forEach(s=>s.style.display=[...s.querySelectorAll('article')].some(a=>!a.style.display)?'':'none')}}</script>'''
-FORM=None  # 이름 목록을 모을 구글 설문지: ('https://docs.google.com/forms/d/e/.../formResponse','entry.숫자'). None 이면 이름을 전송하지 않음
-KEEP='6개월'  # 동의 안내문에 적는 보관 기간
-PREVIEW=5  # 이름을 묻기 전에 미리 보여 주는 시간(초)
-JS+='''<dialog id="gate" aria-labelledby="gt"><form><h2 id="gt">이름을 적으면 계속 볼 수 있어요</h2><p>미리보기가 끝났습니다. 한 번만 적으면 이 기기에서는 다시 묻지 않습니다.</p><label for="gn">이름</label><input id="gn" maxlength="20" autocomplete="name" required>CONSENT<button>계속 보기</button><small>NOTE</small></form></dialog>
-<script>{const g=document.getElementById('gate'),i=document.getElementById('gn'),w=document.getElementById('who'),h=document.documentElement;let mem='';
-const get=(s,k)=>{try{return s().getItem(k)||''}catch{return ''}},set=(s,k,v)=>{try{v?s().setItem(k,v):s().removeItem(k)}catch{}},L=()=>localStorage,S=()=>sessionStorage,name=()=>mem||get(L,'reader');
-const ask=()=>{if(name()||g.open)return;set(S,'previewed','1');h.classList.add('locked');g.showModal()};
-const hello=()=>{w.textContent='';if(!name())return;const b=document.createElement('button');b.type='button';b.textContent='이름 지우기';b.onclick=()=>{mem='';set(L,'reader','');hello();ask()};w.append(name()+'님이 보고 있습니다.',b)};
-g.oncancel=e=>e.preventDefault();g.onclose=()=>{if(!name())ask()};i.oninput=()=>i.setCustomValidity('');
-g.querySelector('form').onsubmit=e=>{e.preventDefault();const v=i.value.trim();if(!v){i.setCustomValidity('이름을 적어 주세요.');i.reportValidity();return}mem=v;set(L,'reader',v);const k=document.getElementById('gc');if(k&&k.checked){set(L,'unsent',v);send()}h.classList.remove('locked');g.close();i.value='';hello()};
-const F=FORMJSON,send=()=>{const v=get(L,'unsent');if(F&&v)fetch(F[0],{method:'POST',mode:'no-cors',body:new URLSearchParams({[F[1]]:v})}).then(()=>set(L,'unsent',''),()=>{})};send();
-hello();if(!name())get(S,'previewed')?ask():setTimeout(ask,PREVIEW000)}</script>'''.replace('PREVIEW',str(PREVIEW)).replace('FORMJSON',json.dumps(FORM)).replace('CONSENT',f'<label class="ok"><input type="checkbox" id="gc"> 이름을 운영자에게 알리는 데 동의합니다 (선택)</label><p class="n">목적: 방문자 확인<br>항목: 이름, 제출 시각<br>보관: {KEEP} 뒤 삭제, 구글 설문지(해외 구글 서버)에 저장<br>동의하지 않아도 계속 볼 수 있고, 이때 이름은 이 기기에만 저장됩니다.</p>' if FORM else '').replace('NOTE','별명도 괜찮습니다.' if FORM else '이름은 이 기기에만 저장되고 운영자에게 전송되지 않습니다. 별명도 괜찮습니다.')
+JS='''<script>{const q=s=>[...document.querySelectorAll(s)];document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;q('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));q('article').forEach(a=>{const k=a.dataset.c;a.style.display=c=='전체'||c==k||(c=='온라인'&&!['오프라인','스포츠','연예'].includes(k))||(c=='스포츠·연예'&&['스포츠','연예'].includes(k))?'':'none'});q('.sec').forEach(s=>s.style.display=[...s.querySelectorAll('article')].some(a=>!a.style.display)?'':'none')}}
+try{localStorage.removeItem('reader');localStorage.removeItem('unsent');sessionStorage.removeItem('previewed')}catch{}</script>'''  # 끝줄: 없앤 이름 팝업이 기기에 남긴 이름을 지움
 (D/'.nojekyll').write_text(''); (D/'style.css').write_text(css)
 def nav(i,up):
     n=f'<a href="{up}{order[i+1]}/index.html">이전 호</a>' if i+1<len(order) else ''
