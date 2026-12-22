@@ -70,7 +70,7 @@ FLASH='''<aside id="pop" role="alert" hidden><div><b>긴급 속보</b><button ty
 <script>{const box=document.getElementById('flash'),pop=document.getElementById('pop'),H=36e5;let shown=[];try{shown=JSON.parse(localStorage.getItem('flash')||'[]')}catch{}
 const ago=d=>{const m=Math.max(0,Math.round((Date.now()-new Date(d))/6e4));return m<1?'방금':m<60?m+'분 전':Math.floor(m/60)+'시간 전'};
 const link=(a,x)=>{a.textContent=x.t;a.href=/^https?:/.test(x.u)?x.u:'#';return a};
-const load=async()=>{if(document.hidden)return;let L;try{const r=await fetch('LIVEURL?t='+Math.floor(Date.now()/6e4),{signal:AbortSignal.timeout(8000)});if(!r.ok)return;L=(await r.json()).filter(x=>Date.now()-new Date(x.d)<6*H)}catch{return}
+const load=async()=>{if(document.hidden)return;let L;try{const r=await fetch('LIVEURL?t='+Math.floor(Date.now()/6e4),{signal:AbortSignal.timeout(8000)});if(!r.ok)return;L=(await r.json()).filter(x=>Date.now()-new Date(x.d)<24*H)}catch{return}
 box.hidden=!L.length;box.querySelector('ul').replaceChildren(...L.slice(0,5).map(x=>{const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('small');a.target='_blank';a.rel='noopener';s.textContent=x.p+' · '+ago(x.d);li.append(link(a,x),s);return li}));
 const n=L.find(x=>x.pop&&Date.now()-new Date(x.d)<2*H&&!shown.includes(x.u));if(n&&pop.hidden){link(pop.querySelector('a'),n);pop.querySelector('small').textContent=n.p+' · '+ago(n.d);pop.hidden=false;shown=[n.u,...shown].slice(0,60);try{localStorage.setItem('flash',JSON.stringify(shown))}catch{}}};
 pop.querySelector('button').onclick=()=>{pop.hidden=true;load()};pop.querySelector('a').onclick=()=>{pop.hidden=true};load();setInterval(load,6e4);document.addEventListener('visibilitychange',load)}</script>'''.replace('LIVEURL',LIVE)

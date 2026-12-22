@@ -4,7 +4,7 @@ import sys,re,json,html,urllib.request,datetime as dt,concurrent.futures as cf
 import xml.etree.ElementTree as X
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-KST=dt.timezone(dt.timedelta(hours=9)); HOURS=6; MAX=5
+KST=dt.timezone(dt.timedelta(hours=9)); HOURS=24; MAX=5
 FEEDS={'연합뉴스':'https://www.yna.co.kr/rss/news.xml','뉴시스':'https://www.newsis.com/RSS/sokbo.xml','SBS':'https://news.sbs.co.kr/news/newsflashRssFeed.do?plink=RSSREADER','한국경제':'https://www.hankyung.com/feed/all-news','경향신문':'https://www.khan.co.kr/rss/rssdata/total_news.xml','조선일보':'https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml'}
 FLAG=re.compile(r'^\s*[\[(<【]\s*(속보|긴급|긴급속보|1보)\s*[\])>】]\s*')
 # 팝업까지 띄울 소식: 온라인 판매에 영향이 있거나 안전에 관한 것. 나머지 속보는 목록에만 나온다
@@ -39,7 +39,11 @@ def pick(items,now):
 if __name__=='__main__':
     with cf.ThreadPoolExecutor(6) as p: res=list(p.map(read,FEEDS.items()))
     if all(r is None for r in res): sys.exit('모든 RSS를 읽지 못함')
-    out=json.dumps(pick(sum((r or [] for r in res),[]),dt.datetime.now(KST)),ensure_ascii=False,indent=1)
     f=Path(sys.argv[1]); old=f.read_text() if f.exists() else ''
+    # 언론사 RSS에는 최근 기사만 남으므로, 앞서 모은 속보를 이어받아야 목록이 줄지 않는다. 같은 주소는 새로 읽은 제목을 쓴다
+    try: prev=json.loads(old or '[]')
+    except ValueError: prev=[]
+    items={x['u']:x for x in prev+sum((r or [] for r in res),[])}
+    out=json.dumps(pick(list(items.values()),dt.datetime.now(KST)),ensure_ascii=False,indent=1)
     if out!=old: f.write_text(out)
     print('바뀜' if out!=old else '그대로',len(json.loads(out)),'건')
