@@ -5,7 +5,7 @@ from urllib.parse import quote
 from pathlib import Path
 R=Path(__file__).parent; D=R; BASE='https://hyungjink1.github.io'
 VERIFY='<meta name="naver-site-verification" content="30c6d57f2276fd9c92f4b9eab8aa2814722bebd9">'  # 검색 등록 소유확인, 지우지 말 것
-NAME='장바구니 일보'; DESC='이커머스 MD를 위한 아침 뉴스. 채널 행사와 판매 신호, 핵심 기사를 매일 담아 드려요.'; MASCOT=(R/'mascot.svg').read_text().strip()
+NAME='MD의 아침'; DESC='온라인 MD를 위한 아침 뉴스. 채널 행사와 판매 신호, 핵심 기사를 매일 담아 드려요.'; MASCOT=(R/'mascot.svg').read_text().strip()
 css=(R/'base.css').read_text()+'''
 header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:500}@media(max-width:480px){nav{gap:6px}nav a{padding:0 9px;font-size:15px}}nav a:hover{background:var(--ink);color:var(--bg)}
 .date{margin:0 0 8px;font-weight:700}.lead h1{font:900 clamp(26px,3.8vw,42px)/1.25 "Noto Serif KR",serif;margin:0 0 16px}.brand{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans",sans-serif}
@@ -145,10 +145,10 @@ def nav(i,up):
     n=f'<a href="{up}{order[i+1]}/index.html" aria-label="이전 날짜 {day(order[i+1])}">← {day(order[i+1])}</a>' if i+1<len(order) else ''
     if i>0: n+=f'<a href="{up}{order[i-1]}/index.html" aria-label="다음 날짜 {day(order[i-1])}">{day(order[i-1])} →</a>'
     return n+f'<a href="{up}archive/index.html">날짜별 보기</a>'
-og('default.png',dict(name=NAME,date='',lead='이커머스 MD를 위한 아침 뉴스',foot='채널 행사, 판매 신호, 핵심 기사를 담았어요'))
+og('default.png',dict(name=NAME,date='',lead='온라인 MD를 위한 아침 뉴스',foot='채널 행사, 판매 신호, 핵심 기사를 담았어요'))
 for i,d in enumerate(order):
     j=days[d]; b=issue(d,j); im=ogday(d,j)
-    if i==0: page('',f'{NAME} | 이커머스 아침 뉴스',DESC,b,'',nav(0,''),JS,im)
+    if i==0: page('',NAME,DESC,b,'',nav(0,''),JS,im)
     page(f'{d}/',f'{j["lead"]} | {nice(d)}',' '.join(j['points'])[:150],b,'../',nav(i,'../'),JS,im)
 page('archive/',f'날짜별 보기 | {NAME}',DESC,'<div class="w"><section class="list"><h1>날짜별 보기</h1>'+''.join(f'<div class="row"><b>{nice(d)}</b><a href="../{d}/index.html">{E(days[d]["lead"])}</a></div>' for d in order)+'</section></div>','../','<a href="../index.html">'+day(order[0])+' 최신</a>')
 if BASE:
