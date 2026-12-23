@@ -1,11 +1,11 @@
 """days/*.json -> 저장소 최상위의 정적 웹사이트. 사용: python3 build.py"""
-import hashlib,json,re,datetime as dt
+import hashlib,json,re,subprocess,datetime as dt
 from html import escape as E,unescape
 from urllib.parse import quote
 from pathlib import Path
 R=Path(__file__).parent; D=R; BASE='https://hyungjink1.github.io'
 VERIFY='<meta name="naver-site-verification" content="30c6d57f2276fd9c92f4b9eab8aa2814722bebd9">'  # 검색 등록 소유확인, 지우지 말 것
-NAME='이커머스 신문 스크랩'; DESC='온라인과 오프라인 유통 기사를 매일 골라 핵심 숫자와 짧은 요약으로 정리합니다.'
+NAME='오늘의 이커머스'; DESC='이커머스 MD를 위한 아침 뉴스. 채널 행사와 판매 신호, 핵심 기사를 매일 정리합니다.'
 css=(R/'base.css').read_text()+'''
 header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:500}@media(max-width:480px){nav{gap:6px}nav a{padding:0 9px;font-size:15px}}nav a:hover{background:var(--ink);color:var(--bg)}
 .date{margin:0 0 8px;font-weight:700}.lead h1{font:900 clamp(26px,3.8vw,42px)/1.25 "Noto Serif KR",serif;margin:0 0 16px}.brand{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans",sans-serif}
@@ -51,11 +51,23 @@ def fonts(h):
 # 새 판이 올라오면 저장된 예전 화면을 스스로 새로 받음. 휴대폰 브라우저가 최대 10분 동안 예전 화면을 보여 주기 때문. 읽는 중(아래로 내렸거나 팝업이 열림)에는 하지 않고, 같은 판으로는 한 번만 시도
 VER=hashlib.sha1(b''.join(p.read_bytes() for p in [R/'build.py',R/'base.css',*sorted((R/'days').glob('*.json'))])).hexdigest()[:10]
 UPD="""<script>{const V='VERSION',go=async()=>{if(document.hidden||scrollY>200||document.querySelector('dialog[open]'))return;try{const r=await fetch('UPversion.txt?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v==V||sessionStorage.getItem('ver')==v)return;sessionStorage.setItem('ver',v);if(sessionStorage.getItem('ver')!=v)return;await fetch(location.href,{cache:'reload'});location.reload()}catch{}};go();document.addEventListener('visibilitychange',go)}</script>""".replace('VERSION',VER)
-def page(path,title,desc,body,up,nav,script=''):
+# 링크 미리보기 그림: 호마다 og/날짜-번호.png 한 장. 제목이나 이름이 바뀌면 번호가 달라져 새로 만들고, 만들지 못하면 날짜 없는 og/default.png 를 씀
+def og(name,x):
+    f=D/'og'/name; f.parent.mkdir(exist_ok=True)
+    if not f.exists():
+        try: subprocess.run(['node',str(R/'og.js'),str(f),json.dumps(x,ensure_ascii=False)],check=True,timeout=45)
+        except Exception as e: print('미리보기 그림을 만들지 못함',repr(e)[:80])
+    return f'og/{name}' if f.exists() else 'og/default.png'
+def ogday(d,j):
+    x=dict(name=NAME,date=nice(d),lead=j['lead'],foot=f'채널별 행사·소식 {len(j.get("channels") or [])}개  |  온라인 기사 {sum(k["cat"] not in ("오프라인","스포츠","연예") for k in j["clips"])}건  |  매일 아침 업데이트')
+    n=f'{d}-{hashlib.sha1(json.dumps(x).encode()).hexdigest()[:6]}.png'; r=og(n,x)
+    if r!='og/default.png': [p.unlink() for p in (D/'og').glob(f'{d}-*.png') if p.name!=n]
+    return r
+def page(path,title,desc,body,up,nav,script='',img='og/default.png'):
     canon=f'<link rel="canonical" href="{BASE}/{path}"><meta property="og:url" content="{BASE}/{path}">' if BASE else ''
     feed=f'<link rel="alternate" type="application/rss+xml" title="{NAME}" href="{up}feed.xml">' if BASE else ''
     h=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>/Android/.test(navigator.userAgent)&&document.documentElement.classList.add("neu")</script>
-<title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">{VERIFY}{canon}{feed}
+<title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:image" content="{BASE}/{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">{VERIFY}{canon}{feed}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd53d'/%3E%3Cpath d='M7 8h18v17H7z' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 17h12M10 21h7' stroke='%23c3180f' stroke-width='2'/%3E%3C/svg%3E">
 {{FONTS}}<link rel="stylesheet" href="{up}style.css?v={VER}"></head><body><div class="today"><div class="w"><span id="views"><em>today : total :</em></span><button type="button" id="wxnow" aria-haspopup="dialog" hidden></button></div></div>
 <header class="w"><a class="brand" href="{up}index.html">{NAME}</a><nav aria-label="주요 메뉴">{nav}</nav></header><section id="flash" class="w" aria-label="긴급 속보" hidden><div><h2>긴급 속보</h2><ul></ul><p>언론사 속보 제목을 자동으로 모은 목록입니다. 속보는 뒤에 내용이 바뀔 수 있으니 원문을 확인하세요.</p></div></section><main>{body}</main>
@@ -128,10 +140,11 @@ def nav(i,up):
     n=f'<a href="{up}{order[i+1]}/index.html" aria-label="이전 날짜 {day(order[i+1])}">← {day(order[i+1])}</a>' if i+1<len(order) else ''
     if i>0: n+=f'<a href="{up}{order[i-1]}/index.html" aria-label="다음 날짜 {day(order[i-1])}">{day(order[i-1])} →</a>'
     return n+f'<a href="{up}archive/index.html">날짜별 보기</a>'
+og('default.png',dict(name=NAME,date='',lead='이커머스 MD를 위한 아침 뉴스',foot='채널 행사  |  판매 신호  |  핵심 기사  |  긴급 속보'))
 for i,d in enumerate(order):
-    j=days[d]; b=issue(d,j)
-    if i==0: page('',NAME,DESC,b,'',nav(0,''),JS)
-    page(f'{d}/',f'{j["lead"]} | {nice(d)}',' '.join(j['points'])[:150],b,'../',nav(i,'../'),JS)
+    j=days[d]; b=issue(d,j); im=ogday(d,j)
+    if i==0: page('',NAME,DESC,b,'',nav(0,''),JS,im)
+    page(f'{d}/',f'{j["lead"]} | {nice(d)}',' '.join(j['points'])[:150],b,'../',nav(i,'../'),JS,im)
 page('archive/',f'날짜별 보기 | {NAME}',DESC,'<div class="w"><section class="list"><h1>날짜별 보기</h1>'+''.join(f'<div class="row"><b>{nice(d)}</b><a href="../{d}/index.html">{E(days[d]["lead"])}</a></div>' for d in order)+'</section></div>','../','<a href="../index.html">'+day(order[0])+' 최신</a>')
 if BASE:
     x='<?xml version="1.0" encoding="UTF-8"?>'
