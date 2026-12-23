@@ -1,5 +1,5 @@
 """days/*.json -> 저장소 최상위의 정적 웹사이트. 사용: python3 build.py"""
-import json,re,datetime as dt
+import hashlib,json,re,datetime as dt
 from html import escape as E,unescape
 from urllib.parse import quote
 from pathlib import Path
@@ -48,15 +48,18 @@ def fonts(h):
         t=''.join(sorted(set(unescape(re.sub(r'<[^>]+>','',''.join(m[0] for m in re.finditer(tags,h,re.S))) if tags else h))-{'\n'}))
         return f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={fam}&display=swap&text={quote(t,safe="")}" media="print" onload="this.media=\'all\'">'
     return '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'+link('Noto+Sans+KR:wght@400;500;700','')+link('Black+Han+Sans',r'<(h1|h2|b)[ >].*?</\1>|<h3 class="t">.*?</h3>|<a class="brand".*?</a>|<span class="(?:n|big)">.*?</span>')+link('Noto+Serif+KR:wght@900',r'<(h1|h3)[ >].*?</\1>')
+# 새 판이 올라오면 저장된 예전 화면을 스스로 새로 받음. 휴대폰 브라우저가 최대 10분 동안 예전 화면을 보여 주기 때문. 읽는 중(아래로 내렸거나 팝업이 열림)에는 하지 않고, 같은 판으로는 한 번만 시도
+VER=hashlib.sha1(b''.join(p.read_bytes() for p in [R/'build.py',R/'base.css',*sorted((R/'days').glob('*.json'))])).hexdigest()[:10]
+UPD="""<script>{const V='VERSION',go=async()=>{if(document.hidden||scrollY>200||document.querySelector('dialog[open]'))return;try{const r=await fetch('UPversion.txt?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v==V||sessionStorage.getItem('ver')==v)return;sessionStorage.setItem('ver',v);if(sessionStorage.getItem('ver')!=v)return;await fetch(location.href,{cache:'reload'});location.reload()}catch{}};go();document.addEventListener('visibilitychange',go)}</script>""".replace('VERSION',VER)
 def page(path,title,desc,body,up,nav,script=''):
     canon=f'<link rel="canonical" href="{BASE}/{path}"><meta property="og:url" content="{BASE}/{path}">' if BASE else ''
     feed=f'<link rel="alternate" type="application/rss+xml" title="{NAME}" href="{up}feed.xml">' if BASE else ''
     h=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>/Android/.test(navigator.userAgent)&&document.documentElement.classList.add("neu")</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">{VERIFY}{canon}{feed}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd53d'/%3E%3Cpath d='M7 8h18v17H7z' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 17h12M10 21h7' stroke='%23c3180f' stroke-width='2'/%3E%3C/svg%3E">
-{{FONTS}}<link rel="stylesheet" href="{up}style.css"></head><body><div class="today"><div class="w"><span id="views"><em>today : total :</em></span><button type="button" id="wxnow" aria-haspopup="dialog" hidden></button></div></div>
+{{FONTS}}<link rel="stylesheet" href="{up}style.css?v={VER}"></head><body><div class="today"><div class="w"><span id="views"><em>today : total :</em></span><button type="button" id="wxnow" aria-haspopup="dialog" hidden></button></div></div>
 <header class="w"><a class="brand" href="{up}index.html">{NAME}</a><nav aria-label="주요 메뉴">{nav}</nav></header><section id="flash" class="w" aria-label="긴급 속보" hidden><div><h2>긴급 속보</h2><ul></ul><p>언론사 속보 제목을 자동으로 모은 목록입니다. 속보는 뒤에 내용이 바뀔 수 있으니 원문을 확인하세요.</p></div></section><main>{body}</main>
-<footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 김형진님의 AI비서가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.</footer>{script}{COUNT}{FLASH}{WXBOX}{WX}</body></html>'''
+<footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 김형진님의 AI비서가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.</footer>{script}{COUNT}{FLASH}{WXBOX}{WX}{UPD.replace("UPversion",up+"version")}</body></html>'''
     h=h.replace('{FONTS}',fonts(h))
     f=D/path; f=f/'index.html' if path=='' or path.endswith('/') else f; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(h)
 # 바닥글 문구는 운영자가 이름까지 직접 정한 것이므로 바꾸거나 지우지 말 것
@@ -118,7 +121,7 @@ if(age<3){const k=K(j.now[1],j.now[2]);btn.innerHTML=I(k)+'서울 <b>'+Number(j.
 btn.onclick=()=>box.showModal();box.querySelector('button').onclick=()=>box.close();box.onclick=e=>{if(e.target!=box)return;const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()};
 box.querySelector('ol').innerHTML=j.d.slice(a,a+7).map((x,i)=>{const t=new Date(x[0]+'T00:00Z'),g=x[1]-j.d[a+i-1][1],k=K(x[4]);return '<li><strong>'+(i?'일월화수목금토'[t.getUTCDay()]:'오늘')+'</strong><span>'+t.getUTCDate()+'일</span>'+I(k)+'<em class="nm" aria-hidden="true">'+k[0]+'</em><strong>'+Number(x[2])+'°</strong><span>'+Number(x[1])+'°</span><em>'+(x[3]==null?'-':Number(x[3])+'%')+'</em><i class="'+(g<0?'dn':'up')+'">'+(Math.abs(g)>=5?(g<0?'▼':'▲')+Math.abs(g)+'°':'')+'</i></li>'}).join('');
 const m=new Date(new Date(j.t).getTime()+324e5);box.querySelector('p').innerHTML='위에서부터 최고·최저 기온, 비나 눈이 올 확률입니다. ▼▲는 최저기온이 전날보다 5° 이상 내리거나 오르는 날입니다. 예보는 바뀔 수 있습니다. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> '+(m.getUTCMonth()+1)+'월 '+m.getUTCDate()+'일 '+m.getUTCHours()+'시 기준'})()</script>'''.replace('WXURL',LIVE.replace('breaking.json','weather.json'))
-(D/'.nojekyll').write_text(''); (D/'style.css').write_text(css)
+(D/'.nojekyll').write_text(''); (D/'version.txt').write_text(VER+'\n'); (D/'style.css').write_text(css)
 day=lambda d:nice(d).split('년 ')[1].split(' (')[0]   # 12월 22일
 def nav(i,up):
     # 버튼에는 '이전 호' 대신 실제 날짜를 쓴다. 왼쪽이 지난 날짜, 오른쪽이 뒤 날짜
