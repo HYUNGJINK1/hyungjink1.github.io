@@ -1,19 +1,21 @@
 [
  {
-  "t": "'지방 이전' 한국은행 노조 \"정부와 전면전 선포\"",
+  "t": "\"공공기관 이전에 10년간 5만여개 일자리 창출…연 3300억 세수 증가\"",
   "p": "뉴시스",
-  "d": "2026-12-23T10:21+09:00",
-  "u": "https://www.newsis.com/view/NISX20261223_0003920743",
-  "g": "https://www.newsis.com/view/NISX20261223_0003920743",
-  "m": [],
+  "d": "2026-12-23T10:27+09:00",
+  "u": "https://www.newsis.com/view/NISX20261223_0003920763",
+  "g": "https://www.newsis.com/view/NISX20261223_0003920440",
+  "m": [
+   "공공기관 이주·이전수당 신설…2년간 월 최대 90만원"
+  ],
   "pop": false
  },
  {
   "t": "'조희대 탄핵소추 규탄' 대학생 집회 행진에 경찰 기동대 500명 투입",
   "p": "SBS",
-  "d": "2026-12-23T10:13+09:00",
+  "d": "2026-12-23T10:25+09:00",
   "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008906018&plink=RSSLINK&cooper=RSSREADER",
-  "g": "https://www.khan.co.kr/article/202612222159001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
+  "g": "https://www.khan.co.kr/article/202612230005001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
   "m": [
    "서울대 학생총회, ‘조희대 탄핵 규탄’ 가결···찬성률 95.8%",
    "이화여대, 경희대 학생총회 개의···조희대 탄핵 문제 논의",
@@ -33,7 +35,7 @@
  {
   "t": "정부 \"한은 이전 시기·범위 등 한은과 긴밀히 협의\"",
   "p": "SBS",
-  "d": "2026-12-23T10:13+09:00",
+  "d": "2026-12-23T10:25+09:00",
   "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008906069&plink=RSSLINK&cooper=RSSREADER",
   "g": "https://www.yna.co.kr/view/AKR20261223051100001",
   "m": [
@@ -50,6 +52,15 @@
    "정부 “한은·예보 세종, 농협 전북, 수협 전남광주, 새마을금고 대구, 마사회 경북 이전\"",
    "한국은행 세종 이전 확정... 금감원, 산은·기은 잔류"
   ],
+  "pop": false
+ },
+ {
+  "t": "'지방 이전' 한국은행 노조 \"정부와 전면전 선포\"",
+  "p": "뉴시스",
+  "d": "2026-12-23T10:21+09:00",
+  "u": "https://www.newsis.com/view/NISX20261223_0003920743",
+  "g": "https://www.newsis.com/view/NISX20261223_0003920743",
+  "m": [],
   "pop": false
  },
  {
@@ -82,15 +93,6 @@
   "d": "2026-12-23T10:00+09:00",
   "u": "https://www.newsis.com/view/NISX20261223_0003920442",
   "g": "https://www.newsis.com/view/NISX20261223_0003920442",
-  "m": [],
-  "pop": false
- },
- {
-  "t": "공공기관 이주·이전수당 신설…2년간 월 최대 90만원",
-  "p": "뉴시스",
-  "d": "2026-12-23T10:00+09:00",
-  "u": "https://www.newsis.com/view/NISX20261223_0003920440",
-  "g": "https://www.newsis.com/view/NISX20261223_0003920440",
   "m": [],
   "pop": false
  },
