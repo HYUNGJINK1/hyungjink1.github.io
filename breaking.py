@@ -4,7 +4,7 @@ import sys,re,json,html,urllib.request,datetime as dt,concurrent.futures as cf
 import xml.etree.ElementTree as X
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-KST=dt.timezone(dt.timedelta(hours=9)); HOURS=24; MAX=5
+KST=dt.timezone(dt.timedelta(hours=9)); HOURS=24; MAX=20   # 화면에는 5건만 나오고, 나머지는 겹치는 소식이 묶여 자리가 비면 채우는 예비
 FEEDS={'연합뉴스':'https://www.yna.co.kr/rss/news.xml','뉴시스':'https://www.newsis.com/RSS/sokbo.xml','SBS':'https://news.sbs.co.kr/news/newsflashRssFeed.do?plink=RSSREADER','한국경제':'https://www.hankyung.com/feed/all-news','경향신문':'https://www.khan.co.kr/rss/rssdata/total_news.xml','조선일보':'https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml'}
 FLAG=re.compile(r'^\s*[\[(<【]\s*(속보|긴급|긴급속보|1보)\s*[\])>】]\s*')
 # 팝업까지 띄울 소식: 온라인 판매에 영향이 있거나 안전에 관한 것. 나머지 속보는 목록에만 나온다
@@ -32,14 +32,29 @@ def read(a):
     except Exception as e: print(press,'실패',repr(e)[:80],file=sys.stderr); return None
 def grams(t):
     t=re.sub(r'[^가-힣A-Za-z0-9]','',t); return {t[i:i+2] for i in range(len(t)-1)}
+def words(t): return re.findall(r'[가-힣A-Za-z]{2,}|\d[\d.,]*',re.sub('[曺曹]','조희대 ',t))
+def eq(a,b):   # '학생총회서'와 '학생총회'처럼 조사만 다른 말은 같은 낱말로 본다
+    if a[0].isdigit() or b[0].isdigit(): return a==b
+    n=min(len(a),len(b)); return a[:n]==b[:n]
+FIRM=re.compile(r'쿠팡|네이버|카카오|G마켓|11번가|무신사|29CM|올리브영|컬리|SSG|신세계|이마트|롯데|홈플러스|CJ|GS|알리익스프레스|테무|쉬인|아마존|배민|에이블리|지그재그|KT|SKT|LG|삼성|현대',re.I)   # 회사가 다르면 문장이 비슷해도 다른 사건
+def same(a,b):
+    """제목만으로 같은 사건인지 짐작한다. 글자가 절반 넘게 겹치거나, 겹치는 낱말이 많거나, 첫 낱말(주체)과 다른 낱말이 함께 겹치면 같은 사건"""
+    g,k=grams(a),grams(b); A,B=words(a),words(b)
+    if not (g and k and A and B): return False
+    fa,fb=({m.upper() for m in FIRM.findall(t)} for t in (a,b))
+    if fa and fb and not fa&fb: return False
+    if len(g&k)/min(len(g),len(k))>=.5: return True
+    SA,SB=set(A),set(B); n=min(sum(any(eq(x,y) for y in SB) for x in SA),sum(any(eq(x,y) for y in SA) for x in SB))
+    return n>=4 or n>=2 and (n/min(len(SA),len(SB))>=.5 or eq(A[0],B[0]))
 def pick(items,now):
     items=[x for x in items if not SKIP.search(x['t']) and not routine(x['t']) and dt.timedelta(minutes=-10)<=now-dt.datetime.fromisoformat(x['d'])<=dt.timedelta(hours=HOURS)]
-    keep=[]
-    for x in sorted(items,key=lambda x:x['d']):  # 같은 사건은 가장 먼저 보도한 것만
-        g=grams(x['t'])
-        if g and all(len(g&k)/min(len(g),len(k))<.5 for _,k in keep): keep.append((x,g))
-    keep=sorted((x for x,_ in keep),key=lambda x:x['d'],reverse=True)[:MAX]  # 주제와 상관없이 최신순
-    return [dict(x,pop=bool(POP.search(x['t']))) for x in keep]
+    G=[]; T=lambda g:[t for y in g for t in [y['t'],*y.get('m',[])]]   # m은 앞서 같은 사건으로 묶인 제목들
+    for x in sorted(items,key=lambda x:x['d']):  # 같은 사건끼리 묶음
+        hit=[g for g in G if any(same(a,b) for a in T([x]) for b in T(g))]
+        G=[g for g in G if not any(g is h for h in hit)]+[sorted(sum(hit,[])+[x],key=lambda x:x['d'])]
+    # 묶음마다 가장 새 제목만 남긴다(지진 규모 정정처럼 뒤에 바로잡힌 내용이 보이도록). g는 묶음의 첫 기사 주소로, 같은 사건의 팝업이 두 번 뜨지 않게 하는 데 쓴다
+    keep=[dict(g[-1],g=g[0].get('g') or g[0]['u'],m=[t for t in dict.fromkeys(T(g)) if t!=g[-1]['t']][-12:],pop=bool(POP.search(g[-1]['t']))) for g in G]
+    return sorted(keep,key=lambda x:x['d'],reverse=True)[:MAX]  # 주제와 상관없이 최신순
 if __name__=='__main__':
     with cf.ThreadPoolExecutor(6) as p: res=list(p.map(read,FEEDS.items()))
     if all(r is None for r in res): sys.exit('모든 RSS를 읽지 못함')
@@ -47,7 +62,8 @@ if __name__=='__main__':
     # 언론사 RSS에는 최근 기사만 남으므로, 앞서 모은 속보를 이어받아야 목록이 줄지 않는다. 같은 주소는 새로 읽은 제목을 쓴다
     try: prev=json.loads(old or '[]')
     except ValueError: prev=[]
-    items={x['u']:x for x in prev+sum((r or [] for r in res),[])}
+    items={}
+    for x in prev+sum((r or [] for r in res),[]): items[x['u']]={**items.get(x['u'],{}),**x}   # 앞서 붙인 g, m은 지키고 제목만 새것으로
     out=json.dumps(pick(list(items.values()),dt.datetime.now(KST)),ensure_ascii=False,indent=1)
     if out!=old: f.write_text(out)
     print('바뀜' if out!=old else '그대로',len(json.loads(out)),'건')

@@ -46,7 +46,7 @@ def fonts(h):
 def page(path,title,desc,body,up,nav,script=''):
     canon=f'<link rel="canonical" href="{BASE}/{path}"><meta property="og:url" content="{BASE}/{path}">' if BASE else ''
     feed=f'<link rel="alternate" type="application/rss+xml" title="{NAME}" href="{up}feed.xml">' if BASE else ''
-    h=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    h=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website">{VERIFY}{canon}{feed}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd53d'/%3E%3Cpath d='M7 8h18v17H7z' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 17h12M10 21h7' stroke='%23c3180f' stroke-width='2'/%3E%3C/svg%3E">
 {{FONTS}}<link rel="stylesheet" href="{up}style.css"></head><body><div class="today"><div class="w"><span id="views"><em>today : total :</em></span></div></div>
@@ -96,10 +96,10 @@ FLASH='''<aside id="pop" role="alert" hidden><div><b>긴급 속보</b><button ty
 const ago=d=>{const m=Math.max(0,Math.round((Date.now()-new Date(d))/6e4));return m<1?'방금':m<60?m+'분 전':Math.floor(m/60)+'시간 전'};
 const link=(a,x)=>{a.textContent=x.t;a.href=/^https?:/.test(x.u)?x.u:'#';return a};
 let had='';const font=async s=>{const t=[...new Set(s+'0123456789 ·방금분시간전')].sort().join('');if(t==had)return;had=t;try{const c=await(await fetch('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&text='+encodeURIComponent(t))).text(),f=await new FontFace('flashf','url('+c.match(/url\\((.*?)\\)/)[1]+')',{weight:'400 700'}).load();document.fonts.forEach(x=>x.family.includes('flashf')&&document.fonts.delete(x));document.fonts.add(f)}catch{had=''}};
-const load=async()=>{if(document.hidden)return;let L;try{const r=await fetch('LIVEURL?t='+Math.floor(Date.now()/6e4),{signal:AbortSignal.timeout(8000)});if(!r.ok)return;L=(await r.json()).filter(x=>Date.now()-new Date(x.d)<24*H)}catch{return}
+const load=async()=>{if(document.hidden)return;let L;try{const r=await fetch('LIVEURL?t='+Math.floor(Date.now()/6e4),{signal:AbortSignal.timeout(8000)});if(!r.ok)return;L=(await r.json()).filter(x=>Date.now()-new Date(x.d)<24*H)}catch{return}L=L.slice(0,5);
 box.hidden=!L.length;box.querySelector('ul').replaceChildren(...L.slice(0,5).map(x=>{const li=document.createElement('li'),a=document.createElement('a'),s=document.createElement('small');a.target='_blank';a.rel='noopener';s.textContent=x.p+' · '+ago(x.d);li.append(link(a,x),s);return li}));
 font(L.map(x=>x.t+x.p).join(''));
-const n=L.find(x=>x.pop&&Date.now()-new Date(x.d)<2*H&&!shown.includes(x.u));if(n&&pop.hidden){link(pop.querySelector('a'),n);pop.querySelector('small').textContent=n.p+' · '+ago(n.d);pop.hidden=false;shown=[n.u,...shown].slice(0,60);try{localStorage.setItem('flash',JSON.stringify(shown))}catch{}}};
+const n=L.find(x=>x.pop&&Date.now()-new Date(x.d)<2*H&&!shown.includes(x.g||x.u));if(n&&pop.hidden){link(pop.querySelector('a'),n);pop.querySelector('small').textContent=n.p+' · '+ago(n.d);pop.hidden=false;shown=[n.g||n.u,...shown].slice(0,60);try{localStorage.setItem('flash',JSON.stringify(shown))}catch{}}};
 pop.querySelector('button').onclick=()=>{pop.hidden=true;load()};pop.querySelector('a').onclick=()=>{pop.hidden=true};load();setInterval(load,6e4);document.addEventListener('visibilitychange',load)}</script>'''.replace('LIVEURL',LIVE)
 (D/'.nojekyll').write_text(''); (D/'style.css').write_text(css)
 day=lambda d:nice(d).split('년 ')[1].split(' (')[0]   # 12월 22일
