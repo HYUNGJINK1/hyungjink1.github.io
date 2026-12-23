@@ -7,7 +7,7 @@ R=Path(__file__).parent; D=R; BASE='https://hyungjink1.github.io'
 VERIFY='<meta name="naver-site-verification" content="30c6d57f2276fd9c92f4b9eab8aa2814722bebd9">'  # 검색 등록 소유확인, 지우지 말 것
 NAME='이커머스 신문 스크랩'; DESC='온라인과 오프라인 유통 기사를 매일 골라 핵심 숫자와 짧은 요약으로 정리합니다.'
 css=(R/'base.css').read_text()+'''
-header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:500}nav a:hover{background:var(--ink);color:var(--bg)}
+header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:500}@media(max-width:480px){nav{gap:6px}nav a{padding:0 9px;font-size:15px}}nav a:hover{background:var(--ink);color:var(--bg)}
 .date{margin:0 0 8px;font-weight:700}.lead h1{font:900 clamp(26px,3.8vw,42px)/1.25 "Noto Serif KR",serif;margin:0 0 16px}.brand{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans",sans-serif}
 .list{background:var(--paper);padding:clamp(20px,3.5vw,44px);margin-bottom:32px}.list h1{margin:0 0 20px}.list a{color:inherit;font-weight:700}footer a{color:inherit}
 .today{background:var(--band);color:#fff;font-size:15px;min-height:40px;display:flex;align-items:center}.today .w{width:100%}.today b{color:#ffd53d;font-size:18px;margin:0 2px 0 6px}#flash{margin-bottom:20px}#flash[hidden],#pop[hidden]{display:none}#flash>div{background:var(--paper);border:3px solid var(--red);padding:16px 20px}#flash h2{font:400 24px/1.2 "Black Han Sans",sans-serif;color:var(--red);margin:0 0 4px}#flash ul{list-style:none;margin:0;padding:0}#flash li{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;justify-content:space-between;padding:9px 0;margin:0;border-bottom:1px solid var(--line)}#flash li a{color:inherit;font-weight:700;flex:1 1 260px}#flash small,#pop small{color:var(--soft)}#flash p{margin:10px 0 0;font-size:13px;color:var(--soft)}
@@ -102,15 +102,17 @@ font(L.map(x=>x.t+x.p).join(''));
 const n=L.find(x=>x.pop&&Date.now()-new Date(x.d)<2*H&&!shown.includes(x.u));if(n&&pop.hidden){link(pop.querySelector('a'),n);pop.querySelector('small').textContent=n.p+' · '+ago(n.d);pop.hidden=false;shown=[n.u,...shown].slice(0,60);try{localStorage.setItem('flash',JSON.stringify(shown))}catch{}}};
 pop.querySelector('button').onclick=()=>{pop.hidden=true;load()};pop.querySelector('a').onclick=()=>{pop.hidden=true};load();setInterval(load,6e4);document.addEventListener('visibilitychange',load)}</script>'''.replace('LIVEURL',LIVE)
 (D/'.nojekyll').write_text(''); (D/'style.css').write_text(css)
+day=lambda d:nice(d).split('년 ')[1].split(' (')[0]   # 12월 22일
 def nav(i,up):
-    n=f'<a href="{up}{order[i+1]}/index.html">이전 호</a>' if i+1<len(order) else ''
-    if i>0: n+=f'<a href="{up}{order[i-1]}/index.html">다음 호</a>'
-    return n+f'<a href="{up}archive/index.html">지난 호 모음</a>'
+    # 버튼에는 '이전 호' 대신 실제 날짜를 쓴다. 왼쪽이 지난 날짜, 오른쪽이 뒤 날짜
+    n=f'<a href="{up}{order[i+1]}/index.html" aria-label="이전 날짜 {day(order[i+1])}">← {day(order[i+1])}</a>' if i+1<len(order) else ''
+    if i>0: n+=f'<a href="{up}{order[i-1]}/index.html" aria-label="다음 날짜 {day(order[i-1])}">{day(order[i-1])} →</a>'
+    return n+f'<a href="{up}archive/index.html">날짜별 보기</a>'
 for i,d in enumerate(order):
     j=days[d]; b=issue(d,j)
     if i==0: page('',NAME,DESC,b,'',nav(0,''),JS)
     page(f'{d}/',f'{j["lead"]} | {nice(d)}',' '.join(j['points'])[:150],b,'../',nav(i,'../'),JS)
-page('archive/',f'지난 호 모음 | {NAME}',DESC,'<div class="w"><section class="list"><h1>지난 호 모음</h1>'+''.join(f'<div class="row"><b>{nice(d)}</b><a href="../{d}/index.html">{E(days[d]["lead"])}</a></div>' for d in order)+'</section></div>','../','<a href="../index.html">최신 호</a>')
+page('archive/',f'날짜별 보기 | {NAME}',DESC,'<div class="w"><section class="list"><h1>날짜별 보기</h1>'+''.join(f'<div class="row"><b>{nice(d)}</b><a href="../{d}/index.html">{E(days[d]["lead"])}</a></div>' for d in order)+'</section></div>','../','<a href="../index.html">'+day(order[0])+' 최신</a>')
 if BASE:
     x='<?xml version="1.0" encoding="UTF-8"?>'
     (D/'sitemap.xml').write_text(x+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}/{p}</loc></url>' for p in ['','archive/']+[d+'/' for d in order])+'</urlset>')
