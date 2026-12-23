@@ -5,7 +5,8 @@ d=$1; total=${2:-3000}; gap=${3:-285}
 while :; do
   ok=1
   python3 breaking.py "$d/breaking.json" || ok=0
-  git -C "$d" add breaking.json
+  python3 weather.py "$d/weather.json"   # 날씨가 실패해도 속보는 그대로 올린다
+  git -C "$d" add -A
   git -C "$d" diff --cached --quiet || git -C "$d" -c user.name=breaking-bot -c user.email=breaking-bot@users.noreply.github.com commit -qm "속보 갱신" || ok=0
   git -C "$d" push -q origin HEAD:live || ok=0
   echo "$(date -u +%T) 완료 ok=$ok"

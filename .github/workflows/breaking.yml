@@ -6,7 +6,7 @@ on:
   schedule: [{cron: '7,22,37,52 0-15,21-23 * * *'}]
   workflow_dispatch:
     inputs: {seconds: {description: 시험용 실행 시간(초), required: false, default: ''}}
-  push: {branches: [main], paths: [breaking.py, breaking.sh, .github/workflows/breaking.yml, 'days/**']}
+  push: {branches: [main], paths: [breaking.py, breaking.sh, weather.py, .github/workflows/breaking.yml, 'days/**']}
 permissions: {contents: write, actions: write}
 concurrency: {group: breaking, cancel-in-progress: "${{ github.event_name == 'push' || inputs.seconds != '' }}"}
 jobs:
