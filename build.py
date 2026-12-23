@@ -5,7 +5,7 @@ from urllib.parse import quote
 from pathlib import Path
 R=Path(__file__).parent; D=R; BASE='https://hyungjink1.github.io'
 VERIFY='<meta name="naver-site-verification" content="30c6d57f2276fd9c92f4b9eab8aa2814722bebd9">'  # 검색 등록 소유확인, 지우지 말 것
-NAME='오늘의 이커머스'; DESC='이커머스 MD를 위한 아침 뉴스. 채널 행사와 판매 신호, 핵심 기사를 매일 정리합니다.'
+NAME='장바구니 일보'; DESC='이커머스 MD를 위한 아침 뉴스. 채널 행사와 판매 신호, 핵심 기사를 매일 담아 드려요.'; MASCOT=(R/'mascot.svg').read_text().strip()
 css=(R/'base.css').read_text()+'''
 header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);font-weight:500}@media(max-width:480px){nav{gap:6px}nav a{padding:0 9px;font-size:15px}}nav a:hover{background:var(--ink);color:var(--bg)}
 .date{margin:0 0 8px;font-weight:700}.lead h1{font:900 clamp(26px,3.8vw,42px)/1.25 "Noto Serif KR",serif;margin:0 0 16px}.brand{font:400 clamp(32px,6vw,52px)/1.05 "Black Han Sans",sans-serif}
@@ -16,6 +16,7 @@ header a{color:inherit;text-decoration:none}nav{flex-wrap:wrap}nav a{display:inl
 .wi{flex:none;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.wi .s{stroke:light-dark(#d97a00,#ffd53d)}.wi .c{stroke:var(--soft)}.wi .r{stroke:light-dark(#1c67b8,#7db7ff)}.today .wi .s{stroke:#ffd53d}.today .wi .c{stroke:#d5d5da}.today .wi .r{stroke:#7db7ff}
 /* 안드로이드: 삼성 인터넷 등은 어두운 화면에서 노란 배경을 적갈색으로 바꾸고, 사이트가 이를 알아낼 방법이 없다. 색기 없는 배경을 쓰면 짙은 회색으로 바뀐다 */
 :root.neu{--bg:light-dark(#f1f1f3,#121214);--ink:light-dark(#17171a,#f2f2f4);--soft:light-dark(#5a5a62,#b4b4bc);--line:light-dark(#d8d8dd,#44444b);--band:light-dark(#17171a,#000);--tape:light-dark(#c9c9d0,#5a5a64)}.neu .off{background:light-dark(#e4e4e8,#1b1b1f);--tape:light-dark(#c9c9d0,#5a5a64)}
+.mc{width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:.18em}
 .wx{background:var(--paper);color:var(--ink);border:3px solid var(--ink);width:min(680px,calc(100vw - 24px));max-width:none;padding:18px clamp(12px,3vw,24px) 20px;margin:auto}.wx::backdrop{background:#0009}.wx>div{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.wx h2{font:400 clamp(22px,2.6vw,28px)/1.1 "Black Han Sans",sans-serif;margin:0}.wx ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.wx li{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:4px 0;border-left:1px solid var(--line);text-align:center;font-size:15px;line-height:1.4}.wx li:first-child{border-left:0}.wx svg{width:34px;height:34px;margin:4px 0}.wx li span,.wx li em{font-size:13px;font-style:normal;color:var(--soft)}.wx li strong{font-weight:700}.wx li i{font-style:normal;font-weight:700;font-size:13px;min-height:1.4em}.wx .dn{color:light-dark(#1c67b8,#7db7ff)}.wx .up{color:var(--red)}.wx p{margin:12px 0 0;font-size:13px;color:var(--soft)}.wx p a{color:inherit}@media(max-width:760px){.wx .nm,#wxnow .nm{display:none}#wxnow{gap:4px}.wx li{font-size:14px}}
 .today span span{margin-left:18px}@media(max-width:360px){.today #views span{margin-left:10px}}.today em{font-style:normal;opacity:.8}
 .clips,.off .clips,.fun .clips{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px;align-items:stretch}.off .clips{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
@@ -49,7 +50,7 @@ def fonts(h):
         return f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={fam}&display=swap&text={quote(t,safe="")}" media="print" onload="this.media=\'all\'">'
     return '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'+link('Noto+Sans+KR:wght@400;500;700','')+link('Black+Han+Sans',r'<(h1|h2|b)[ >].*?</\1>|<h3 class="t">.*?</h3>|<a class="brand".*?</a>|<span class="(?:n|big)">.*?</span>')+link('Noto+Serif+KR:wght@900',r'<(h1|h3)[ >].*?</\1>')
 # 새 판이 올라오면 저장된 예전 화면을 스스로 새로 받음. 휴대폰 브라우저가 최대 10분 동안 예전 화면을 보여 주기 때문. 읽는 중(아래로 내렸거나 팝업이 열림)에는 하지 않고, 같은 판으로는 한 번만 시도
-VER=hashlib.sha1(b''.join(p.read_bytes() for p in [R/'build.py',R/'base.css',*sorted((R/'days').glob('*.json'))])).hexdigest()[:10]
+VER=hashlib.sha1(b''.join(p.read_bytes() for p in [R/'build.py',R/'base.css',R/'mascot.svg',*sorted((R/'days').glob('*.json'))])).hexdigest()[:10]
 UPD="""<script>{const V='VERSION',go=async()=>{if(document.hidden||scrollY>200||document.querySelector('dialog[open]'))return;try{const r=await fetch('UPversion.txt?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)return;const v=(await r.text()).trim();if(!/^[0-9a-f]{10}$/.test(v)||v==V||sessionStorage.getItem('ver')==v)return;sessionStorage.setItem('ver',v);if(sessionStorage.getItem('ver')!=v)return;await fetch(location.href,{cache:'reload'});location.reload()}catch{}};go();document.addEventListener('visibilitychange',go)}</script>""".replace('VERSION',VER)
 # 링크 미리보기 그림: 호마다 og/날짜-번호.png 한 장. 제목이나 이름이 바뀌면 번호가 달라져 새로 만들고, 만들지 못하면 날짜 없는 og/default.png 를 씀
 def og(name,x):
@@ -59,8 +60,8 @@ def og(name,x):
         except Exception as e: print('미리보기 그림을 만들지 못함',repr(e)[:80])
     return f'og/{name}' if f.exists() else 'og/default.png'
 def ogday(d,j):
-    x=dict(name=NAME,date=nice(d),lead=j['lead'],foot=f'채널별 행사·소식 {len(j.get("channels") or [])}개  |  온라인 기사 {sum(k["cat"] not in ("오프라인","스포츠","연예") for k in j["clips"])}건  |  매일 아침 업데이트')
-    n=f'{d}-{hashlib.sha1(json.dumps(x).encode()).hexdigest()[:6]}.png'; r=og(n,x)
+    x=dict(name=NAME,date=nice(d),lead=j['lead'],foot=f'오늘 담은 소식: 채널 행사·소식 {len(j.get("channels") or [])}개, 온라인 기사 {sum(k["cat"] not in ("오프라인","스포츠","연예") for k in j["clips"])}건')
+    n=f'{d}-{hashlib.sha1((json.dumps(x)+MASCOT+(R/'og.js').read_text()).encode()).hexdigest()[:6]}.png'; r=og(n,x)
     if r!='og/default.png': [p.unlink() for p in (D/'og').glob(f'{d}-*.png') if p.name!=n]
     return r
 def page(path,title,desc,body,up,nav,script='',img='og/default.png'):
@@ -68,9 +69,9 @@ def page(path,title,desc,body,up,nav,script='',img='og/default.png'):
     feed=f'<link rel="alternate" type="application/rss+xml" title="{NAME}" href="{up}feed.xml">' if BASE else ''
     h=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><script>/Android/.test(navigator.userAgent)&&document.documentElement.classList.add("neu")</script>
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:image" content="{BASE}/{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">{VERIFY}{canon}{feed}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd53d'/%3E%3Cpath d='M7 8h18v17H7z' fill='%23fff'/%3E%3Cpath d='M10 13h12M10 17h12M10 21h7' stroke='%23c3180f' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="{up}mascot.svg">
 {{FONTS}}<link rel="stylesheet" href="{up}style.css?v={VER}"></head><body><div class="today"><div class="w"><span id="views"><em>today : total :</em></span><button type="button" id="wxnow" aria-haspopup="dialog" hidden></button></div></div>
-<header class="w"><a class="brand" href="{up}index.html">{NAME}</a><nav aria-label="주요 메뉴">{nav}</nav></header><section id="flash" class="w" aria-label="긴급 속보" hidden><div><h2>긴급 속보</h2><ul></ul><p>언론사 속보 제목을 자동으로 모은 목록입니다. 속보는 뒤에 내용이 바뀔 수 있으니 원문을 확인하세요.</p></div></section><main>{body}</main>
+<header class="w"><a class="brand" href="{up}index.html">{MASCOT.replace("<svg ",'<svg class="mc" aria-hidden="true" ')}{NAME}</a><nav aria-label="주요 메뉴">{nav}</nav></header><section id="flash" class="w" aria-label="긴급 속보" hidden><div><h2>긴급 속보</h2><ul></ul><p>언론사 속보 제목을 자동으로 모은 목록입니다. 속보는 뒤에 내용이 바뀔 수 있으니 원문을 확인하세요.</p></div></section><main>{body}</main>
 <footer class="w">기사 제목은 원문 그대로 옮겼고, 요약은 김형진님의 AI비서가 새로 썼습니다. 인용하거나 판단에 쓰기 전에는 원문을 확인하세요. 기사의 저작권은 각 언론사에 있습니다.</footer>{script}{COUNT}{FLASH}{WXBOX}{WX}{UPD.replace("UPversion",up+"version")}</body></html>'''
     h=h.replace('{FONTS}',fonts(h))
     f=D/path; f=f/'index.html' if path=='' or path.endswith('/') else f; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(h)
@@ -123,7 +124,7 @@ const n=L.find(x=>x.pop&&Date.now()-new Date(x.d)<2*H&&!shown.includes(x.g||x.u)
 pop.querySelector('button').onclick=()=>{pop.hidden=true;load()};pop.querySelector('a').onclick=()=>{pop.hidden=true};load();setInterval(load,6e4);document.addEventListener('visibilitychange',load)}</script>'''.replace('LIVEURL',LIVE)
 # 날씨: weather.py 가 live 브랜치에 올린 파일을 읽음. 지금 기온은 받은 지 3시간, 예보는 24시간이 지나면 보여 주지 않음. 맨 위 날씨를 누르면 7일 예보가 팝업으로 열림
 WXBOX='''<dialog class="wx" id="wx" aria-labelledby="wxt"><div><h2 id="wxt">서울 7일 날씨</h2><button type="button">닫기</button></div><ol></ol><p></p></dialog>'''
-WX='''<script>(async()=>{let j;try{const r=await fetch('WXURL?t='+Math.floor(Date.now()/6e5),{signal:AbortSignal.timeout(8000)});if(!r.ok)return;j=await r.json()}catch{return}
+WX='''<script>{const show=j=>{
 const age=(Date.now()-new Date(j.t))/36e5;if(!(age<24))return;
 const S='<circle class="s" cx="12" cy="12" r="4.5"/><path class="s" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.7 1.7M17.3 17.3 19 19M5 19l1.7-1.7M17.3 6.7 19 5"/>',N='<path class="s" d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',C=y=>'<path class="c" transform="translate(0 '+y+')" d="M7 18a4 4 0 0 1-.4-8A5.5 5.5 0 0 1 17 9.200a4.400 4.400 0 0 1 .3 8.800z"/>',P='<path class="s" d="M8 7.500a3.500 3.500 0 0 1 6.500-1.300M10.500 1v1.500M4.500 3.500l1 1M16.500 3.500l-1 1M3 8.500h1.500"/>';
 const K=(c,day=1)=>c==0||c==1?['맑음',day?S:N]:c==2?['구름 조금',P+C(2)]:c==3?['흐림',C(-1)]:c<50?['안개',C(-4)+'<path class="c" d="M5 18h14M7 21.500h10"/>']:c>=95?['뇌우',C(-4)+'<path class="s" d="m12.500 15-2.500 4h4l-2.500 4"/>']:(c>=71&&c<78)||c==85||c==86?['눈',C(-4)+'<path class="r" d="M8 18v.01M12 18v.01M16 18v.01M10 21.500v.01M14 21.500v.01" stroke-width="2.600"/>']:[c>=80?'소나기':'비',C(-4)+'<path class="r" d="m8.500 17-1.500 4M12.500 17 11 21M16.500 17 15 21"/>'];
@@ -132,7 +133,11 @@ const box=document.getElementById('wx'),btn=document.getElementById('wxnow'),tod
 if(age<3){const k=K(j.now[1],j.now[2]);btn.innerHTML=I(k)+'서울 <b>'+Number(j.now[0])+'°</b><span class="nm" aria-hidden="true">'+k[0]+'</span>'}else btn.textContent='서울 날씨';btn.title='7일 날씨 보기';btn.hidden=false;
 btn.onclick=()=>box.showModal();box.querySelector('button').onclick=()=>box.close();box.onclick=e=>{if(e.target!=box)return;const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()};
 box.querySelector('ol').innerHTML=j.d.slice(a,a+7).map((x,i)=>{const t=new Date(x[0]+'T00:00Z'),g=x[1]-j.d[a+i-1][1],k=K(x[4]);return '<li><strong>'+(i?'일월화수목금토'[t.getUTCDay()]:'오늘')+'</strong><span>'+t.getUTCDate()+'일</span>'+I(k)+'<em class="nm" aria-hidden="true">'+k[0]+'</em><strong>'+Number(x[2])+'°</strong><span>'+Number(x[1])+'°</span><em>'+(x[3]==null?'-':Number(x[3])+'%')+'</em><i class="'+(g<0?'dn':'up')+'">'+(Math.abs(g)>=5?(g<0?'▼':'▲')+Math.abs(g)+'°':'')+'</i></li>'}).join('');
-const m=new Date(new Date(j.t).getTime()+324e5);box.querySelector('p').innerHTML='위에서부터 최고·최저 기온, 비나 눈이 올 확률입니다. ▼▲는 최저기온이 전날보다 5° 이상 내리거나 오르는 날입니다. 예보는 바뀔 수 있습니다. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> '+(m.getUTCMonth()+1)+'월 '+m.getUTCDate()+'일 '+m.getUTCHours()+'시 기준'})()</script>'''.replace('WXURL',LIVE.replace('breaking.json','weather.json'))
+const m=new Date(new Date(j.t).getTime()+324e5);box.querySelector('p').innerHTML='위에서부터 최고·최저 기온, 비나 눈이 올 확률입니다. ▼▲는 최저기온이 전날보다 5° 이상 내리거나 오르는 날입니다. 예보는 바뀔 수 있습니다. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> '+(m.getUTCMonth()+1)+'월 '+m.getUTCDate()+'일 '+m.getUTCHours()+'시 기준'};
+// 한 번 실패해도 사라지지 않게: 기기에 남긴 마지막 날씨를 먼저 보여 주고, 실패하면 3번까지 다시 받음. 화면으로 돌아오면 30분마다 새로 받음
+let last=0,busy=false;const safe=j=>{try{show(j);return true}catch{return false}};try{const s=JSON.parse(localStorage.getItem('wx'));if(s)safe(s)}catch{}
+const load=async()=>{if(busy||document.hidden||Date.now()-last<18e5)return;busy=true;for(const w of [0,2e3,6e3,2e4]){await new Promise(r=>setTimeout(r,w));try{const r=await fetch('WXURL?t='+Math.floor(Date.now()/6e5),{signal:AbortSignal.timeout(8000)});if(!r.ok)continue;const j=await r.json();if(!safe(j))continue;last=Date.now();try{localStorage.setItem('wx',JSON.stringify(j))}catch{}break}catch{}}busy=false};
+load();document.addEventListener('visibilitychange',load);setInterval(load,6e4)}</script>'''.replace('WXURL',LIVE.replace('breaking.json','weather.json'))
 (D/'.nojekyll').write_text(''); (D/'version.txt').write_text(VER+'\n'); (D/'style.css').write_text(css)
 day=lambda d:nice(d).split('년 ')[1].split(' (')[0]   # 12월 22일
 def nav(i,up):
@@ -140,10 +145,10 @@ def nav(i,up):
     n=f'<a href="{up}{order[i+1]}/index.html" aria-label="이전 날짜 {day(order[i+1])}">← {day(order[i+1])}</a>' if i+1<len(order) else ''
     if i>0: n+=f'<a href="{up}{order[i-1]}/index.html" aria-label="다음 날짜 {day(order[i-1])}">{day(order[i-1])} →</a>'
     return n+f'<a href="{up}archive/index.html">날짜별 보기</a>'
-og('default.png',dict(name=NAME,date='',lead='이커머스 MD를 위한 아침 뉴스',foot='채널 행사  |  판매 신호  |  핵심 기사  |  긴급 속보'))
+og('default.png',dict(name=NAME,date='',lead='이커머스 MD를 위한 아침 뉴스',foot='채널 행사, 판매 신호, 핵심 기사를 담았어요'))
 for i,d in enumerate(order):
     j=days[d]; b=issue(d,j); im=ogday(d,j)
-    if i==0: page('',NAME,DESC,b,'',nav(0,''),JS,im)
+    if i==0: page('',f'{NAME} | 이커머스 아침 뉴스',DESC,b,'',nav(0,''),JS,im)
     page(f'{d}/',f'{j["lead"]} | {nice(d)}',' '.join(j['points'])[:150],b,'../',nav(i,'../'),JS,im)
 page('archive/',f'날짜별 보기 | {NAME}',DESC,'<div class="w"><section class="list"><h1>날짜별 보기</h1>'+''.join(f'<div class="row"><b>{nice(d)}</b><a href="../{d}/index.html">{E(days[d]["lead"])}</a></div>' for d in order)+'</section></div>','../','<a href="../index.html">'+day(order[0])+' 최신</a>')
 if BASE:
