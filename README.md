@@ -9,4 +9,4 @@
 - `google3c033f4f54247dca.html`: 구글 소유권 확인 파일이니 지우지 않습니다
 - GitHub Pages 설정: `main` 브랜치, `/ (root)` 폴더
 - `breaking.py`, `.github/workflows/breaking.yml`: 언론사 RSS에서 속보 제목을 5분 간격으로 모아(`breaking.sh`가 반복) `live` 브랜치의 `breaking.json`에 올립니다. 같은 사건은 제목이 겹치는 정도로 묶어 가장 새 제목 하나만 남기고(`same`, `pick`), 화면에는 최신 5건이 나옵니다. 파일에는 빈자리를 채울 예비까지 최대 20건이 있습니다. `live` 브랜치를 지우면 속보가 나오지 않습니다
-- `weather.py`: 서울 현재 기온과 7일 예보를 Open-Meteo(비상업용 무료, 출처 표시 필요)에서 약 1시간마다 받아 `live` 브랜치의 `weather.json`에 올립니다. `breaking.sh`가 속보와 함께 부릅니다. 맨 위 한 줄은 모든 날짜에, 7일 예보는 가장 새 신문에만 나옵니다
+- `weather.py`: 서울 현재 기온과 7일 예보를 Open-Meteo(비상업용 무료, 출처 표시 필요)에서 약 1시간마다 받아 `live` 브랜치의 `weather.json`에 올립니다. `breaking.sh`가 속보와 함께 부릅니다. 맨 위 오른쪽에 지금 기온이 나오고, 누르면 7일 예보가 팝업으로 열립니다
