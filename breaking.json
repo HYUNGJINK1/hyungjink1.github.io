@@ -1,11 +1,15 @@
 [
  {
-  "t": "대법, 최태원 '재판분할' 상고 기각…노소영에 9440억원 지급 확정",
-  "p": "뉴시스",
-  "d": "2026-12-24T10:23+09:00",
-  "u": "https://www.newsis.com/view/NISX20261224_0003922627",
+  "t": "대법 \"최태원, 노소영에 9,440억 원 현금 지급\" 확정",
+  "p": "SBS",
+  "d": "2026-12-24T10:28+09:00",
+  "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908140&plink=RSSLINK&cooper=RSSREADER",
   "g": "https://www.newsis.com/view/NISX20261224_0003922627",
-  "m": [],
+  "m": [
+   "대법, 최태원 '재판분할' 상고 기각…노소영에 9440억원 지급 확정",
+   "대법 \"최태원, 노소영에 9천440억원 현금 지급\" 확정",
+   "“최태원, 노소영에 9440억원 지급” 대법원 확정…9년 법정 다툼 마무리"
+  ],
   "pop": false
  },
  {
@@ -31,13 +35,15 @@
   "pop": false
  },
  {
-  "t": "‘당원권 1년 정지’ 배현진, 징계무효 소송 1심 승소",
-  "p": "경향신문",
+  "t": "배현진, 당원권 1년 정지 무효 소송 1심 승소",
+  "p": "조선일보",
   "d": "2026-12-24T10:17+09:00",
-  "u": "https://www.khan.co.kr/article/202612241017001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
+  "u": "https://www.chosun.com/economy/economy_general/2026/12/24/GU2TIYLGHAYGMODGMU2DGMDGME/",
   "g": "https://www.newsis.com/view/NISX20261224_0003922554",
   "m": [
-   "배현진, 국민의힘 상대 '당원권 정지' 징계무효 소송 승소"
+   "배현진, 국민의힘 상대 '당원권 정지' 징계무효 소송 승소",
+   "배현진, 당원권 정지 1년 징계 무효 소송 1심 승소",
+   "‘당원권 1년 정지’ 배현진, 징계무효 소송 1심 승소"
   ],
   "pop": false
  },
