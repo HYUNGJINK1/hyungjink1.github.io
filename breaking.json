@@ -1,9 +1,18 @@
 [
  {
-  "t": "‘명태균 무상 여론조사’ 윤석열, 무죄 확정",
-  "p": "조선일보",
+  "t": "은행연합회도 해킹에 뚫려…대출모집인 5만9000명 정보 유출",
+  "p": "뉴시스",
+  "d": "2026-12-24T11:16+09:00",
+  "u": "https://www.newsis.com/view/NISX20261224_0003922778",
+  "g": "https://www.newsis.com/view/NISX20261224_0003922778",
+  "m": [],
+  "pop": true
+ },
+ {
+  "t": "‘명태균 무상 여론조사’ 윤석열 무죄 확정",
+  "p": "경향신문",
   "d": "2026-12-24T11:08+09:00",
-  "u": "https://www.chosun.com/national/court_law/2026/12/24/TFSVGODUHVAXLN7T75EIZ2T2UY/",
+  "u": "https://www.khan.co.kr/article/202612241108001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
   "g": "https://www.yna.co.kr/view/AKR20261224057300004",
   "m": [
    "대법 \"최태원, 노소영에 9천440억원 현금 지급\" 확정",
@@ -11,7 +20,7 @@
    "“최태원, 노소영에 9440억원 지급” 대법원 확정…9년 법정 다툼 마무리",
    "김건희 이어 윤석열도 '명태균 여론조사 수수' 무죄 확정",
    "대법원, 尹 '명태균 무상 여론조사' 무죄 확정",
-   "‘명태균 무상 여론조사’ 윤석열 무죄 확정",
+   "‘명태균 무상 여론조사’ 윤석열, 무죄 확정",
    "최태원, 노소영에 9,440억 현금 지급 확정…9년 만에 소송 마무리",
    "최태원 회장 측 \"대법원 판단 존중…재산분할 의무 성실히 이행할 것\"",
    "대법, 최태원 '재판분할' 상고 기각…노소영에 9440억원 지급 확정",
@@ -47,7 +56,7 @@
   "p": "SBS",
   "d": "2026-12-24T10:39+09:00",
   "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008908081&plink=RSSLINK&cooper=RSSREADER",
-  "g": "https://www.yna.co.kr/view/AKR20261224051900004",
+  "g": "https://www.hankyung.com/article/2026122400887",
   "m": [
    "조희대 측 “헌법재판관 기피신청 보류·직무정지 효력정지 가처분은 적극”",
    "조희대 측 “재판관 기피 신청 보류, 직무정지 가처분은 추후 결론”",
@@ -244,15 +253,6 @@
    "피치, 韓 신용등급 'AA-' 유지…내년 금리 3.75% 전망",
    "피치, 한국신용등급 'AA-' 유지"
   ],
-  "pop": false
- },
- {
-  "t": "24개대 소속 대학생들 공동선언문 “국회는 의석수를 앞세운 사법부 압박을 즉각 중단하라”",
-  "p": "경향신문",
-  "d": "2026-12-23T20:02+09:00",
-  "u": "https://www.khan.co.kr/article/202612232002001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
-  "g": "https://www.khan.co.kr/article/202612232002001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
-  "m": [],
   "pop": false
  }
 ]
