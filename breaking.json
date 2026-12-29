@@ -1,5 +1,41 @@
 [
  {
+  "t": "제조업 생산 두달째 마이너스…반도체 1.9%·자동차 2.6%↓",
+  "p": "뉴시스",
+  "d": "2026-12-30T08:00+09:00",
+  "u": "https://www.newsis.com/view/NISX20261230_0003928578",
+  "g": "https://www.newsis.com/view/NISX20261230_0003928578",
+  "m": [],
+  "pop": false
+ },
+ {
+  "t": "11월 소매판매 1.8%↓…내구재·준내구재·비내구재 동반 감소",
+  "p": "뉴시스",
+  "d": "2026-12-30T08:00+09:00",
+  "u": "https://www.newsis.com/view/NISX20261230_0003928580",
+  "g": "https://www.newsis.com/view/NISX20261230_0003928580",
+  "m": [],
+  "pop": false
+ },
+ {
+  "t": "경기선행지수 순환변동치 0.4p↓…3개월 연속 하락",
+  "p": "뉴시스",
+  "d": "2026-12-30T08:00+09:00",
+  "u": "https://www.newsis.com/view/NISX20261230_0003928584",
+  "g": "https://www.newsis.com/view/NISX20261230_0003928584",
+  "m": [],
+  "pop": false
+ },
+ {
+  "t": "고금리·고물가·주식부진에 소비 두달 연속 하락···전년대비로는 하반기 내내 소비 부진 이어져",
+  "p": "경향신문",
+  "d": "2026-12-30T08:00+09:00",
+  "u": "https://www.khan.co.kr/article/202612300800001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
+  "g": "https://www.khan.co.kr/article/202612300800001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
+  "m": [],
+  "pop": true
+ },
+ {
   "t": "김정은 \"내년 1월부터 신설 전략미사일 부대, 이동식 ICBM 전투태세 진입\"",
   "p": "뉴시스",
   "d": "2026-12-30T07:08+09:00",
@@ -184,53 +220,6 @@
   "u": "https://www.newsis.com/view/NISX20261229_0003927819",
   "g": "https://www.newsis.com/view/NISX20261229_0003927819",
   "m": [],
-  "pop": false
- },
- {
-  "t": "조희대 측 “많은 대학생들이 삼권분립 위기로 봐”···‘강경한 성명서’에 대해선 “모른다”",
-  "p": "경향신문",
-  "d": "2026-12-29T14:46+09:00",
-  "u": "https://www.khan.co.kr/article/202612291446001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
-  "g": "https://www.khan.co.kr/article/202612291446001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
-  "m": [],
-  "pop": false
- },
- {
-  "t": "공소청, ‘홈플러스 사태’ MBK 부회장 등 기소…김병주 불기소",
-  "p": "경향신문",
-  "d": "2026-12-29T14:17+09:00",
-  "u": "https://www.khan.co.kr/article/202612291417001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
-  "g": "https://www.hankyung.com/article/2026122984497",
-  "m": [
-   "'홈플러스 사태' MBK 부회장 등 기소…김병주는 불기소",
-   "공소청, '홈플러스 사태' 김병주 불기소…MBK 부회장 등 기소"
-  ],
-  "pop": true
- },
- {
-  "t": "선관위특검, 수사기간 2차 연장…내년 2월 3일까지",
-  "p": "SBS",
-  "d": "2026-12-29T12:48+09:00",
-  "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914331&plink=RSSLINK&cooper=RSSREADER",
-  "g": "https://www.yna.co.kr/view/AKR20261229093600004",
-  "m": [
-   "선관위 특검, 수사기간 2차 연장…내년 2월 3일까지"
-  ],
-  "pop": false
- },
- {
-  "t": "이 대통령 “조직 이기주의·상식 밖 억지 주장엔 흔들림 없어야”…공공기관 이전 의지 강조",
-  "p": "경향신문",
-  "d": "2026-12-29T10:21+09:00",
-  "u": "https://www.khan.co.kr/article/202612291021001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
-  "g": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008913986&plink=RSSLINK&cooper=RSSREADER",
-  "m": [
-   "이 대통령 \"균형발전에 나라운명…역사적 사명감으로 역량 집중\"",
-   "李대통령 \"균형발전에 나라운명…역사적 사명감으로 역량 집중\"",
-   "李대통령 \"과도한 조직 이기주의나 억지주장에 흔들려선 안 돼\"",
-   "이 대통령 \"정치 유불리 따라 배치되는 주장 공당 아냐…균형발전 초당적 함께해달라\"",
-   "이 대통령 \"공공기관 이전 시대적 과업…과도한 조직 이기주의에 한치의 흔들림 없어야\""
-  ],
   "pop": false
  }
 ]
