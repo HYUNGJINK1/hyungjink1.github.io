@@ -1,12 +1,23 @@
 [
  {
-  "t": "공소청, '군무이탈 및 방조' 아들·추미애 모두 무혐의",
-  "p": "연합뉴스",
-  "d": "2026-12-30T11:34+09:00",
-  "u": "https://www.yna.co.kr/view/AKR20261230090700004",
+  "t": "공소청, '군 휴가 특혜 의혹' 추미애 지사·아들 모두 불기소…\"증거 불충분\"",
+  "p": "SBS",
+  "d": "2026-12-30T11:40+09:00",
+  "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916249&plink=RSSLINK&cooper=RSSREADER",
   "g": "https://www.yna.co.kr/view/AKR20261230090700004",
-  "m": [],
+  "m": [
+   "공소청, '군무이탈 및 방조' 아들·추미애 모두 무혐의"
+  ],
   "pop": false
+ },
+ {
+  "t": "노란우산, 개인정보 추가 유출…주민번호·외국인등록번호 등",
+  "p": "연합뉴스",
+  "d": "2026-12-30T11:36+09:00",
+  "u": "https://www.yna.co.kr/view/AKR20261230091000030",
+  "g": "https://www.yna.co.kr/view/AKR20261230091000030",
+  "m": [],
+  "pop": true
  },
  {
   "t": "박나래, 1년 만에 '매니저 갑질' 누명 벗었다…특수폭행 혐의없음→前 매니저들은 재판 중",
@@ -202,15 +213,6 @@
   "d": "2026-12-29T16:09+09:00",
   "u": "https://www.hankyung.com/article/2026122988527",
   "g": "https://www.hankyung.com/article/2026122988527",
-  "m": [],
-  "pop": false
- },
- {
-  "t": "\"연말정산 챙기자\" 고향사랑기부 1천649억 원 역대 최대…접속 지연까지",
-  "p": "SBS",
-  "d": "2026-12-29T15:41+09:00",
-  "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914777&plink=RSSLINK&cooper=RSSREADER",
-  "g": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008914777&plink=RSSLINK&cooper=RSSREADER",
   "m": [],
   "pop": false
  }
