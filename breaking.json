@@ -1,8 +1,8 @@
 [
  {
-  "t": "이재명 정부 첫 검찰총장 후보에 이정현 현 공소청 차장",
+  "t": "이재명 정부 첫 검찰총장 후보에 이정현 지명",
   "p": "SBS",
-  "d": "2026-12-30T15:20+09:00",
+  "d": "2026-12-30T15:31+09:00",
   "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916605&plink=RSSLINK&cooper=RSSREADER",
   "g": "https://www.yna.co.kr/view/AKR20261230122100001",
   "m": [
@@ -13,6 +13,15 @@
    "李, 공소청 검찰총장 후보에 이정현 공소청 차장검사 지명",
    "이 대통령, 첫 검찰총장 후보로 이정현 현 직무대행 지명"
   ],
+  "pop": false
+ },
+ {
+  "t": "靑 \"李 대통령, 국민통합위 개편 구상중…'비정치인' 위원장 1월 임명\"",
+  "p": "한국경제",
+  "d": "2026-12-30T15:14+09:00",
+  "u": "https://www.hankyung.com/article/2026123013607",
+  "g": "https://www.hankyung.com/article/2026123013607",
+  "m": [],
   "pop": false
  },
  {
@@ -215,15 +224,6 @@
   "d": "2026-12-29T23:35+09:00",
   "u": "https://www.newsis.com/view/NISX20261229_0003928464",
   "g": "https://www.newsis.com/view/NISX20261229_0003928464",
-  "m": [],
-  "pop": false
- },
- {
-  "t": "1시간 내 2408명 모여야 하는 ‘허들’에도… 인하대, 25분 만에 정족수 채워",
-  "p": "조선일보",
-  "d": "2026-12-29T21:35+09:00",
-  "u": "https://www.chosun.com/national/regional/2026/12/29/NGZCKBY53ZBP3GRQUX7XWY7RQA/",
-  "g": "https://www.chosun.com/national/regional/2026/12/29/NGZCKBY53ZBP3GRQUX7XWY7RQA/",
   "m": [],
   "pop": false
  }
