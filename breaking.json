@@ -1,5 +1,17 @@
 [
  {
+  "t": "12월 소비자물가 상승률 2.9%…넉 달 만에 반등",
+  "p": "SBS",
+  "d": "2026-12-31T08:03+09:00",
+  "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008917531&plink=RSSLINK&cooper=RSSREADER",
+  "g": "https://www.chosun.com/economy/economy_general/2026/12/31/MM3TIMTGGEZDEYZTHFSTOOJTMU/",
+  "m": [
+   "올해 소비자물가 2.7% 상승… 3년 만에 가장 높아",
+   "올해 소비자물가 2.7% 올랐다…3년 만에 최고"
+  ],
+  "pop": true
+ },
+ {
   "t": "휴대전화 10.7%·컴퓨터 34.5%↑…IT기기 고공행진",
   "p": "뉴시스",
   "d": "2026-12-31T08:00+09:00",
@@ -218,15 +230,6 @@
   "m": [
    "트럼프 \"쿠바에 무력 사용 사과 안 해…루비오는 매일 접촉\""
   ],
-  "pop": false
- },
- {
-  "t": "'50세' 박병은, 장가간다..♥예비신부 연하 비연예인 “내년 3월 결혼”",
-  "p": "조선일보",
-  "d": "2026-12-30T08:47+09:00",
-  "u": "https://www.chosun.com/entertainments/broadcast/2026/12/30/GBSGIMJUG5SDMNLGGY3WMN3DMY/",
-  "g": "https://www.chosun.com/entertainments/broadcast/2026/12/30/GBSGIMJUG5SDMNLGGY3WMN3DMY/",
-  "m": [],
   "pop": false
  }
 ]
