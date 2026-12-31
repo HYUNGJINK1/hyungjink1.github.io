@@ -1,23 +1,23 @@
 [
  {
-  "t": "외교부 \"네팔 홍수로 실종된 우리 국민 2명 신원 확인\"",
-  "p": "뉴시스",
-  "d": "2026-12-31T14:44+09:00",
-  "u": "https://www.newsis.com/view/NISX20261231_0003931396",
-  "g": "https://www.yna.co.kr/view/AKR20261231106400504",
-  "m": [
-   "외교부 \"네팔 홍수 실종 한국인 9명 중 2명 신원 확인\""
-  ],
-  "pop": false
- },
- {
   "t": "이 대통령 \"AI혁명 가속화…기본사회 개념 부합정책 논의할 때\"",
   "p": "SBS",
-  "d": "2026-12-31T14:41+09:00",
+  "d": "2026-12-31T14:47+09:00",
   "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918311&plink=RSSLINK&cooper=RSSREADER",
   "g": "https://www.yna.co.kr/view/AKR20261231100800001",
   "m": [
    "李대통령 \"AI혁명 가속화…기본사회 개념 부합정책 논의할 때\""
+  ],
+  "pop": false
+ },
+ {
+  "t": "외교부 \"네팔 홍수 실종 한국인 9명 중 2명 신원 확인\"",
+  "p": "SBS",
+  "d": "2026-12-31T14:47+09:00",
+  "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008918366&plink=RSSLINK&cooper=RSSREADER",
+  "g": "https://www.yna.co.kr/view/AKR20261231106400504",
+  "m": [
+   "외교부 \"네팔 홍수로 실종된 우리 국민 2명 신원 확인\""
   ],
   "pop": false
  },
