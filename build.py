@@ -81,7 +81,7 @@ def card(k):
     why=f'<p class="why"><span>의미</span> {E(k["why"])}</p>' if k.get('why') else ''
     a=f'href="{url(k["url"])}" target="_blank" rel="noopener"'
     return f'<article data-c="{E(k["cat"])}"><div class="meta"><b>{E(k["press"])}</b><span>{E(k["cat"])} · {E(k["date"])}</span></div><h3><a {a}>{E(k["title"])}</a></h3>{num}{ul(k["sum"])}{why}<a {a}>원문 보기</a></article>'
-CHORDER={'종합몰': ['쿠팡', '네이버', 'G마켓', '11번가', 'SSG닷컴', '신세계몰', '롯데온', '카카오 선물하기', '카카오'], '패션·뷰티': ['무신사', '29CM', 'W컨셉', '지그재그', '에이블리', '에이블리 4910', '퀸잇', '올리브영'], '장보기·리빙': ['컬리', '롯데마트 제타', '오늘의집'], '홈쇼핑': ['CJ온스타일', 'GS샵', '롯데홈쇼핑', '현대홈쇼핑', '홈앤쇼핑', '공영홈쇼핑']}   # 채널별 소식의 큰 묶음과 채널 이름. 여기에 없는 채널(당근, 알리 등)은 '해외·기타'로 묶임
+CHORDER={'종합몰': ['쿠팡', '네이버', 'G마켓', '11번가', 'SSG닷컴', '신세계몰', '롯데온', '카카오 선물하기', '카카오'], '패션·뷰티': ['무신사', '29CM', 'W컨셉', '지그재그', '에이블리', '에이블리 4910', '퀸잇', '올리브영'], '장보기·리빙': ['컬리', '롯데마트 제타', '오늘의집'], '홈쇼핑': ['CJ온스타일', 'GS샵', '롯데홈쇼핑', '현대홈쇼핑', '홈앤쇼핑', '공영홈쇼핑', 'KT알파 쇼핑']}   # 채널별 소식의 큰 묶음과 채널 이름. 여기에 없는 채널(당근, 알리 등)은 '해외·기타'로 묶임
 def chan(x):   # 채널별 소식 카드: 행사는 기간·대상·혜택, 소식은 시점·내용·참고로 항목을 통일. 제목(h)은 직접 쓴 것
     return f'<details class="chc{" ev" if x["kind"]=="행사" else ""}" data-ch="{E(x["ch"])}" data-k="{E(x["kind"])}"><summary><span class="n">{E(x["ch"])}{"<em>공식</em>" if x.get("official") else ""}</span><span class="w2">{E(x["when"])}</span><span class="h">{E(x["h"])}</span><span class="big">{E(x["num"])}</span><span class="m"></span></summary><dl>'+''.join(f'<dt>{E(a)}</dt><dd>{E(b)}</dd>' for a,b in x['rows'])+f'</dl><a href="{url(x["url"])}" title="{E(x["title"])}" target="_blank" rel="noopener">{"공식 공지" if x.get("official") else "원문"} 보기 <small>{E(x["press"])} · {E(x["date"])}</small></a></details>'
 def issue(d,j):
