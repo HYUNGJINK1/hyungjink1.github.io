@@ -15,8 +15,8 @@
   "u": "https://www.newsis.com/view/NISX20270102_0003932651",
   "g": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919968&plink=RSSLINK&cooper=RSSREADER",
   "m": [
-   "이란 매체 \"사이드 잘릴리 전 핵협상 대표, 공습에 사망\"",
    "이란 원자력청 \"포르도 핵시설 공격 받아\" <현지 매체>",
+   "이란 원자력청 \"포르도 핵시설 공격 받아\" [현지 매체]",
    "트럼프, 새해 첫날 이란 대규모 공격…최고지도자 참수 시도",
    "이란 매체 “최고지도자 모즈타바 부상, 부인 사망”",
    "“‘진실의 동맹’ 작전 개시”…미·이스라엘 이란 주요 도시 동시 공습",
@@ -35,20 +35,11 @@
   "p": "뉴시스",
   "d": "2027-01-02T12:27+09:00",
   "u": "https://www.newsis.com/view/NISX20270102_0003932649",
-  "g": "https://www.hankyung.com/article/2027010256347",
+  "g": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008920043&plink=RSSLINK&cooper=RSSREADER",
   "m": [
    "이스라엘군 \"이란서 이스라엘 향해 발사된 미사일 식별\"",
    "이스라엘 총리 “미국, 이란과의 외교 협상 한계에 이르렀다고 판단”"
   ],
-  "pop": false
- },
- {
-  "t": "트럼프 \"모즈타바 사망 확률 50~70%…하루이틀 내 알게될것\"",
-  "p": "뉴시스",
-  "d": "2027-01-02T11:37+09:00",
-  "u": "https://www.newsis.com/view/NISX20270102_0003932632",
-  "g": "https://www.newsis.com/view/NISX20270102_0003932632",
-  "m": [],
   "pop": false
  },
  {
