@@ -1,5 +1,17 @@
 [
  {
+  "t": "이스라엘 IDF \"이란 서부와 남부 군사목표 수백 곳 타격 중\"",
+  "p": "뉴시스",
+  "d": "2027-01-02T12:27+09:00",
+  "u": "https://www.newsis.com/view/NISX20270102_0003932649",
+  "g": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008920043&plink=RSSLINK&cooper=RSSREADER",
+  "m": [
+   "이스라엘군 \"이란서 이스라엘 향해 발사된 미사일 식별\"",
+   "이스라엘 총리 “미국, 이란과의 외교 협상 한계에 이르렀다고 판단”"
+  ],
+  "pop": false
+ },
+ {
   "t": "이란 원자력청 \"포르도 핵시설 공격 받아\" <현지 매체>",
   "p": "연합뉴스",
   "d": "2027-01-02T12:14+09:00",
@@ -78,15 +90,6 @@
   "pop": false
  },
  {
-  "t": "이스라엘 총리 “미국, 이란과의 외교 협상 한계에 이르렀다고 판단”",
-  "p": "경향신문",
-  "d": "2027-01-02T09:50+09:00",
-  "u": "https://www.khan.co.kr/article/202701020950001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
-  "g": "https://www.khan.co.kr/article/202701020950001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=total_news",
-  "m": [],
-  "pop": false
- },
- {
   "t": "\"美 공습 핵·화학무기 시설 집중, 상황 악화 우려 에너지 인프라 공격 안해\"",
   "p": "뉴시스",
   "d": "2027-01-02T09:47+09:00",
@@ -155,15 +158,6 @@
   "m": [
    "\"대이란 美·이스라엘 작전 며칠간 이어질 수도\"<로이터>"
   ],
-  "pop": false
- },
- {
-  "t": "이스라엘군 \"이란서 이스라엘 향해 발사된 미사일 식별\"",
-  "p": "SBS",
-  "d": "2027-01-02T08:45+09:00",
-  "u": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008920043&plink=RSSLINK&cooper=RSSREADER",
-  "g": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008920043&plink=RSSLINK&cooper=RSSREADER",
-  "m": [],
   "pop": false
  },
  {
